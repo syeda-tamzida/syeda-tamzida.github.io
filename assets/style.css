@@ -100,31 +100,51 @@ a.pitem:hover h4{color:var(--accent)}
 .rproj.phd .rnum{font-size:22px}
 .rproj.phd h3 a{color:inherit}
 
-/* ===== Research overview: transit-line layout ===== */
-.rline{margin:10px 0 20px}
-.rline-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:18px}
-.rline-text .section-label{margin-top:0}
-.rline-title{font-size:30px;font-weight:400;line-height:1.25;margin:4px 0 14px}
-.rline-lede{margin:0;color:#555;font-size:16px}
-.rline-fig{margin:0 0 30px;background:linear-gradient(180deg,#fbfcfd,#eef2f6);border:1px solid var(--line);border-radius:10px;padding:10px 10px 8px}
-.rline-fig .rmap-svg{width:100%;height:auto;display:block}
-.rline-fig figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
-.rline-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
-.rline-stops::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:6px;border-radius:3px;
-  background:linear-gradient(90deg,#c0392b 0 25%,#d9822b 25% 50%,#2f6fa7 50% 75%,#2a9d8f 75% 100%)}
-.rline-stops li{position:relative;padding-top:34px}
-.rline-stops li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--c);box-sizing:border-box}
-.stop-no{font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
-.rline-stops h3{font-size:19px;font-weight:500;margin:2px 0 6px;color:#222}
-.rline-stops p{font-size:14.5px;line-height:1.55;color:#555;margin:0 0 8px}
-.rline-stops .stop-tools{font-family:"Roboto Mono",Menlo,monospace;font-size:12px;color:#333}
-.rline-stops a{font-size:14px;font-weight:500}
-.stop-note{font-size:13px;color:#888}
-@media (max-width:860px){
-  .rline-hero{grid-template-columns:1fr}
-  .rline-stops{grid-template-columns:1fr;gap:20px;padding-left:36px}
-  .rline-stops::before{left:9px;right:auto;top:10px;bottom:10px;width:6px;height:auto;
-    background:linear-gradient(180deg,#c0392b 0 25%,#d9822b 25% 50%,#2f6fa7 50% 75%,#2a9d8f 75% 100%)}
-  .rline-stops li{padding-top:0}
-  .rline-stops li::before{left:-36px}
+/* ===== Technical profile ===== */
+.rmap{--rm-red:#a3302c;--rm-ink:#1f2a37;--rm-teal:#2b6f86;
+  position:relative;width:min(1240px,calc(100vw - 60px));left:50%;transform:translateX(-50%);
+  margin:34px 0 10px}
+.rmap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:22px}
+.rmap-kicker{margin:0 0 6px;font-size:12.5px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--rm-teal)}
+.rmap-title{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-1px;color:var(--rm-ink);max-width:720px}
+.rmap-flow{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 8px;padding:0;font-size:15px;color:#455}
+.rmap-flow li{display:flex;align-items:center}
+.rmap-flow li+li::before{content:"\2192";color:var(--rm-red);margin:0 12px}
+.rmap-grid{display:grid;grid-template-columns:240px 1fr 240px;grid-template-areas:"c1 fig c3" "c2 fig c4";gap:18px 22px;align-items:start}
+.c1{grid-area:c1}.c2{grid-area:c2}.c3{grid-area:c3}.c4{grid-area:c4}
+.rmap-fig{grid-area:fig;margin:0;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#fbfcfd,#f1f4f8);padding:16px 14px 14px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rmap-cap{font-size:12px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;color:#7a8594;text-align:center}
+.rmap-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;color:#555}
+.rmap-legend li{display:flex;align-items:center;gap:7px}
+.rmap-legend i{display:inline-block;width:22px;height:0}
+.lg-route{border-top:3px solid #2f6fa7}.lg-cut{border-top:2.5px dashed #c0392b}.lg-evac{border-top:3px solid #e08a1e}
+.lg-loss{height:12px!important;width:16px!important;border:1px dashed #c0392b;background:repeating-linear-gradient(45deg,rgba(192,57,43,.45) 0 1.2px,transparent 1.2px 4px)}
+.lg-v2x{height:12px!important;width:12px!important;border-radius:50%;border:1.5px solid #3aa0d8;background:rgba(58,160,216,.12)}
+.rmap-svg{width:100%;height:auto;display:block}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(0,0,0,.03);position:relative}
+.rcard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.rcard{border-top:4px solid var(--c,#a3302c)!important}
+.rcard-num{min-width:34px;height:30px;padding:0 7px;border-radius:7px;background:var(--c,#a3302c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.rcard-tag{font-size:11.5px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;color:var(--c,#2b6f86)}
+.rcard h3{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:24px;line-height:1.15;margin:0 0 10px;color:var(--rm-ink)}
+.rcard p{font-size:14.5px;line-height:1.55;color:#555;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid #d5dbe2;border-radius:3px;padding:2px 8px;font-size:12.5px;font-weight:500;color:#222;background:#fff}
+.rcard-ev{margin:12px 0 0!important;font-size:13px!important;color:#888!important;line-height:1.5}
+.rcard-ev a{font-weight:500}
+.rmap-more{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:18px}
+.rmap-more .rcard{grid-area:auto}
+.rcard-note{display:inline-block;margin-top:14px;font-size:12px;font-style:italic;color:#888}
+/* dashed connectors from cards to the figure (wide screens) */
+@media (min-width:1001px){
+  .rmap-grid .c1::after,.rmap-grid .c2::after{content:"";position:absolute;right:-22px;top:44px;width:22px;border-top:1px dashed var(--c)}
+  .rmap-grid .c3::before,.rmap-grid .c4::before{content:"";position:absolute;left:-22px;top:44px;width:22px;border-top:1px dashed var(--c)}
+}
+@media (max-width:1000px){
+  .rmap{width:auto;left:auto;transform:none}
+  .rmap-grid{grid-template-columns:1fr 1fr;grid-template-areas:"fig fig" "c1 c2" "c3 c4"}
+}
+@media (max-width:620px){
+  .rmap-grid{grid-template-columns:1fr;grid-template-areas:"fig" "c1" "c2" "c3" "c4"}
+  .rmap-more{grid-template-columns:1fr}
 }
