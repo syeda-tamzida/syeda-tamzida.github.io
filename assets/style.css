@@ -99,3 +99,32 @@ a.pitem:hover h4{color:var(--accent)}
 .rproj.phd{border-top:2px solid #a3302c;border-bottom:2px solid #a3302c;margin-bottom:10px}
 .rproj.phd .rnum{font-size:22px}
 .rproj.phd h3 a{color:inherit}
+
+/* ===== Research overview: transit-line layout ===== */
+.rline{margin:10px 0 20px}
+.rline-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:18px}
+.rline-text .section-label{margin-top:0}
+.rline-title{font-size:30px;font-weight:400;line-height:1.25;margin:4px 0 14px}
+.rline-lede{margin:0;color:#555;font-size:16px}
+.rline-fig{margin:0 0 30px;background:linear-gradient(180deg,#fbfcfd,#eef2f6);border:1px solid var(--line);border-radius:10px;padding:10px 10px 8px}
+.rline-fig .rmap-svg{width:100%;height:auto;display:block}
+.rline-fig figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.rline-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.rline-stops::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,#c0392b 0 25%,#d9822b 25% 50%,#2f6fa7 50% 75%,#2a9d8f 75% 100%)}
+.rline-stops li{position:relative;padding-top:34px}
+.rline-stops li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--c);box-sizing:border-box}
+.stop-no{font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
+.rline-stops h3{font-size:19px;font-weight:500;margin:2px 0 6px;color:#222}
+.rline-stops p{font-size:14.5px;line-height:1.55;color:#555;margin:0 0 8px}
+.rline-stops .stop-tools{font-family:"Roboto Mono",Menlo,monospace;font-size:12px;color:#333}
+.rline-stops a{font-size:14px;font-weight:500}
+.stop-note{font-size:13px;color:#888}
+@media (max-width:860px){
+  .rline-hero{grid-template-columns:1fr}
+  .rline-stops{grid-template-columns:1fr;gap:20px;padding-left:36px}
+  .rline-stops::before{left:9px;right:auto;top:10px;bottom:10px;width:6px;height:auto;
+    background:linear-gradient(180deg,#c0392b 0 25%,#d9822b 25% 50%,#2f6fa7 50% 75%,#2a9d8f 75% 100%)}
+  .rline-stops li{padding-top:0}
+  .rline-stops li::before{left:-36px}
+}
