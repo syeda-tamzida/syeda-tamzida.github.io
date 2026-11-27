@@ -95,3 +95,7 @@ a.pitem:hover h4{color:var(--accent)}
  .pipe{flex-direction:column}.pipe i{transform:rotate(90deg)}
  .pitem{grid-template-columns:60px 1fr}.parrow{display:none}
 }
+
+.rproj.phd{border-top:2px solid #a3302c;border-bottom:2px solid #a3302c;margin-bottom:10px}
+.rproj.phd .rnum{font-size:22px}
+.rproj.phd h3 a{color:inherit}
