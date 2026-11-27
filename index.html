@@ -48,90 +48,94 @@
 <h2>News</h2>
 <ul class="news"><li><span class="date">Fall 2026</span><span>Our startup project <a href="https://github.com/syeda-tamzida/BanReady" target="_blank" rel="noopener">BanReady</a> reached the final of the WPI i3 Lab Demo Day entrepreneurship competition.</span></li><li><span class="date">Sep 2026</span><span>Paper on explainable machine learning for seismic risk in Chattogram at <b>IEEE iCONEECT 2026</b>.</span></li><li><span class="date">Aug 2026</span><span>Started my PhD in Civil Engineering (Transportation) at <b>Worcester Polytechnic Institute</b>.</span></li><li><span class="date">2026</span><span>Paper on YOLO26n-based concrete deterioration detection published in <b>Scientific Reports</b>.</span></li><li><span class="date">2026</span><span>Paper on ML-based CO<sub>2</sub> emission prediction with SUMO at <b>IEEE QPAIN 2026</b>.</span></li><li><span class="date">2025</span><span>Graduated with a B.Sc. in Civil Engineering from <b>CUET</b>, Bangladesh.</span></li></ul>
 
-<h2>Selected Publications and Projects</h2>
-<p class="sub">(see <a href="publications.html">all publications</a> &middot; <a href="projects.html">all projects</a> &middot; <a href="https://scholar.google.com/citations?user=PxQRnjsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>)</p>
+<p class="section-label">Selected research</p>
+<div class="section-intro"><h2>AI for transportation that people can trust.</h2><p class="lede">I build language-model, learning and simulation tools that turn messy real-world data, from rider comments to wireless traffic, into evidence that planners and engineers can act on.</p></div>
 
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/reddit.jpg?v=3" alt=""></div><span class="badge">NLP · LLM</span></div>
+<article class="rproj">
+ <div class="rnum">01</div>
  <div>
-  <p class="title">Open-World Transit Feedback from Reddit</p>
-  <p class="venue">CS 554 Natural Language Processing, WPI · Fall 2026 · In progress</p>
-  <p class="desc">A pipeline that finds what transit riders ask for, and where, in 41,907 Reddit comments from 12 cities. A low-cost GPT screen keeps comments that raise a transit request or concern; an evidence-grounded labeler then extracts each request with a verbatim quote, its location and the location&rsquo;s role, and flags concerns that fall outside a fixed category list. Those concerns are clustered and checked against the existing taxonomy to propose new categories. In a 60-comment test, all 45 extracted quotes matched the source text.</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/reddit-transit-feedback-nlp" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="rmeta"><span>NLP · LLMs · Transit planning</span><span>CS 554 project · In progress</span></div>
+  <div class="rtop">
+   <div>
+    <h3>Open-World Transit Feedback from Reddit</h3>
+    <p class="rsum">A pipeline that finds what transit riders ask for, and where, in Reddit discussions across 12 cities. An evidence-grounded LLM labeler extracts each request with a verbatim quote and its location, and flags concerns outside the existing category list so new categories can be proposed.</p>
+    <div class="why"><strong>Why it matters for transit agencies</strong>Agencies hear only from riders who use official channels. Open social-media feedback can surface needs and new kinds of concerns earlier, and verbatim quotes make every extracted request checkable.</div>
+   </div>
+   <figure class="rfig"><img src="assets/thumbs/reddit.jpg?v=3" alt=""><figcaption>Reddit comments · LLM extraction · New categories</figcaption></figure>
+  </div>
+  <div class="metrics"><div><strong>41,907</strong><span>Reddit comments</span></div><div><strong>12</strong><span>cities</span></div><div><strong>45 / 45</strong><span>quotes matched the source</span></div><div><strong>Open-world</strong><span>new categories proposed</span></div></div>
+  <div class="rlinks"><a href="https://github.com/syeda-tamzida/reddit-transit-feedback-nlp" target="_blank" rel="noopener">Code &#8599;</a></div>
  </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/charging.jpg?v=3" alt=""></div><span class="badge">SUMO · Security</span></div>
+</article>
+<article class="rproj">
+ <div class="rnum">02</div>
  <div>
-  <p class="title">Can an Electric Taxi Fleet Tell When Charging Data Is Lying?</p>
-  <p class="venue">Independent · Fall 2026 · Prototype</p>
-  <p class="desc">A SUMO prototype of a 40-taxi electric fleet in Pittsburgh, built on the charging-security demonstrations in METS-R. A hierarchical Bayesian model weighs why charger reports disagree with what taxis find: congestion, a fault, or a cyberattack at one station or across the reporting network. It then decides where to charge, and when checking a station is worth the time. Tested against CUSUM change detection on 6 simulated days for each of 8 situations, it detected a network-wide attack faster (9.5 vs 14.5 min) and, in a charger outage not used for calibration, lost 24% less fleet time. Under attacks, fleet time lost was similar to CUSUM&rsquo;s.</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/fleet-charging-reasoning" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="rmeta"><span>Cybersecurity · Bayesian reasoning · SUMO</span><span>Independent · Prototype</span></div>
+  <div class="rtop">
+   <div>
+    <h3>Can an Electric Taxi Fleet Tell When Charging Data Is Lying?</h3>
+    <p class="rsum">A SUMO prototype of a 40-taxi electric fleet in Pittsburgh. A hierarchical Bayesian model weighs whether charger reports disagree with what taxis find because of congestion, a fault, or a cyberattack, then decides where to charge and when checking a station is worth the time.</p>
+    <div class="why"><strong>Why it matters for resilient mobility</strong>Electric fleets depend on charging data they cannot verify. Telling attacks apart from ordinary faults lets operators respond to the right problem.</div>
+   </div>
+   <figure class="rfig"><img src="assets/thumbs/charging_overview.jpg?v=3" alt=""><figcaption>40 e-taxis in Pittsburgh · SUMO · Charging decisions</figcaption></figure>
+  </div>
+  <div class="metrics"><div><strong>9.5 vs 14.5 min</strong><span>network attack detected (vs CUSUM)</span></div><div><strong>24%</strong><span>less fleet time lost in an unseen outage</span></div><div><strong>40</strong><span>electric taxis</span></div><div><strong>8 × 6 days</strong><span>simulated situations</span></div></div>
+  <div class="rlinks"><a href="https://github.com/syeda-tamzida/fleet-charging-reasoning" target="_blank" rel="noopener">Code &#8599;</a></div>
  </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/yolo.jpg?v=3" alt=""></div><span class="badge">Sci. Rep.</span></div>
+</article>
+<article class="rproj">
+ <div class="rnum">03</div>
  <div>
-  <p class="title">Concrete surface deterioration detection and classification using YOLO26n: An AI-driven approach</p>
-  <p class="authors"><span class="me">Akter, S. T.</span>, Lamun, S. S., Zisan, M. B., &amp; Rahman, M. A.</p>
-  <p class="venue">Scientific Reports, 2026</p>
-  <div class="btns"><a href="https://doi.org/10.1038/s41598-026-68706-0" target="_blank" rel="noopener">Paper</a><a href="https://github.com/syeda-tamzida/concrete-defect-detection-yolo26" target="_blank" rel="noopener">Code</a></div>
+  <div class="rmeta"><span>Reinforcement learning · Mixed traffic · Open benchmark</span><span>First author · Under review</span></div>
+  <div class="rtop">
+   <div>
+    <h3>Signal Control for Mixed Traffic with Reinforcement Learning</h3>
+    <p class="rsum">MPLight and IDQN signal controllers trained on a real intersection in Chattogram, Bangladesh, where rickshaws, CNG auto-rickshaws and human haulers share the road with cars and buses. The scenario is released as an open, pip-installable benchmark.</p>
+    <div class="why"><strong>Why it matters for intelligent transportation</strong>Most signal-control benchmarks contain only cars, buses and trucks. Mixed, non-lane-based traffic is common in fast-growing cities and is where controllers are least tested.</div>
+   </div>
+   <figure class="rfig"><img src="assets/thumbs/tigerpass.jpg?v=3" alt=""><figcaption>SUMO network · RL controllers · Open benchmark</figcaption></figure>
+  </div>
+  <div class="metrics"><div><strong>9</strong><span>vehicle classes</span></div><div><strong>−51%</strong><span>waiting time (MPLight)</span></div><div><strong>−39%</strong><span>delay (IDQN)</span></div><div><strong>pip install</strong><span>mixed-traffic-sumo</span></div></div>
+  <div class="rlinks"><a href="https://github.com/syeda-tamzida/mixed-traffic-sumo" target="_blank" rel="noopener">Benchmark &#8599;</a><a href="https://github.com/syeda-tamzida/Traffic-Signal-Control-Optimization-for-Heterogeneous-Traffic-Using-Reinforcement-Learning" target="_blank" rel="noopener">Code &#8599;</a><a href="https://drive.google.com/file/d/11IZLD1PHiMUmfwVvhPO8S80DtDUedo6k/view?usp=sharing" target="_blank" rel="noopener">Preprint &#8599;</a></div>
  </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/seismic.jpg?v=3" alt=""></div><span class="badge">iCONEECT</span></div>
+</article>
+<article class="rproj">
+ <div class="rnum">04</div>
  <div>
-  <p class="title">Seismic Risk Assessment in Chattogram: An Explainable Machine Learning Approach</p>
-  <p class="authors">Sultana, S., Shafique, S., <span class="me">Akter, S. T.</span>, Roy, C., Khan, A. M., &amp; Zisan, M. B.</p>
-  <p class="venue">IEEE iCONEECT, 2026</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/seismic-risk-chattogram-xai" target="_blank" rel="noopener">Code</a></div>
+  <div class="rmeta"><span>V2X · Co-simulation · Connected vehicles</span><span>First author · Preprint</span></div>
+  <div class="rtop">
+   <div>
+    <h3>V2V Communication Delay in CAV Platoons</h3>
+    <p class="rsum">An end-to-end SUMO → ns-3 pipeline that couples vehicle mobility with IEEE 802.11p wireless simulation for six connected-vehicle platoons, with an open packet-level dataset and a leakage-free analysis of what drives delay.</p>
+    <div class="why"><strong>Why it matters for connected vehicles</strong>Safety messages are only useful if they arrive on time. The pipeline shows how quickly dense V2V messaging saturates the channel.</div>
+   </div>
+   <figure class="rfig"><img src="assets/thumbs/v2v.jpg?v=3" alt=""><figcaption>SUMO mobility · ns-3 802.11p · Packet dataset</figcaption></figure>
+  </div>
+  <div class="pipe"><div><b>Mobility</b><span>SUMO · 3×3 grid · 30 CAVs</span></div><i>&rarr;</i><div><b>Communication</b><span>ns-3 · IEEE 802.11p</span></div><i>&rarr;</i><div><b>Analysis</b><span>27,913 packets · ~420 ms median delay</span></div></div>
+  <div class="rlinks"><a href="https://github.com/syeda-tamzida/v2v-delay-sumo-ns3" target="_blank" rel="noopener">Code & data &#8599;</a><a href="https://dx.doi.org/10.2139/ssrn.5628790" target="_blank" rel="noopener">Preprint &#8599;</a></div>
  </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/modechoice.jpg?v=3" alt=""></div><span class="badge">IICAIET</span></div>
+</article>
+<article class="rproj">
+ <div class="rnum">05</div>
  <div>
-  <p class="title">Explainable Machine Learning for Understanding Trip Mode Choice: Evidence from the 2022 U.S. National Household Travel Survey</p>
-  <p class="authors">Hassan, M., <span class="me">Akter, S. T.</span>, Lamun, S. S. I., Bhuiyan, T., Hassan, M. M.</p>
-  <p class="venue">IEEE IICAIET, 2025</p>
-  <div class="btns"><a href="https://doi.org/10.1109/IICAIET67254.2025.11265593" target="_blank" rel="noopener">Paper</a><a href="https://github.com/syeda-tamzida/Explainable-Machine-Learning-for-Understanding-Trip-Mode-Choice" target="_blank" rel="noopener">Code</a></div>
+  <div class="rmeta"><span>Computer vision · Infrastructure monitoring</span><span>First author · Scientific Reports</span></div>
+  <div class="rtop">
+   <div>
+    <h3>Lightweight Detection of Concrete Surface Deterioration</h3>
+    <p class="rsum">A YOLO26n detector that finds and classifies six kinds of concrete surface damage in photographs, small and fast enough for low-cost field inspection.</p>
+    <div class="why"><strong>Why it matters for infrastructure</strong>Manual visual inspection is slow and subjective. A compact model can run on ordinary hardware and flag damage consistently.</div>
+   </div>
+   <figure class="rfig"><img src="assets/thumbs/yolo.jpg?v=3" alt=""><figcaption>Six damage classes · YOLO26n · Field inspection</figcaption></figure>
+  </div>
+  <div class="metrics"><div><strong>0.988</strong><span>mAP@50</span></div><div><strong>6</strong><span>damage classes</span></div><div><strong>2.4 M</strong><span>parameters</span></div><div><strong>~3 ms</strong><span>per image</span></div></div>
+  <div class="rlinks"><a href="https://doi.org/10.1038/s41598-026-68706-0" target="_blank" rel="noopener">Paper &#8599;</a><a href="https://github.com/syeda-tamzida/concrete-defect-detection-yolo26" target="_blank" rel="noopener">Code &#8599;</a></div>
  </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/trading.jpg?v=3" alt=""></div><span class="badge">LLM agent</span></div>
- <div>
-  <p class="title">Evidence-Grounded LLM Trading Agent</p>
-  <p class="venue">Course project, WPI · Fall 2026</p>
-  <p class="desc">Fine-tuned Qwen 2.5 (1.5B) with LoRA to build a tool-using agent that researches SEC filings, news and market indicators before each decision and must cite its evidence. Code verifies every citation and cancels decisions the model cannot support. A BM25 memory retrieves the agent&rsquo;s own past reflections. Ran for a week of live paper trading.</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/evidence-grounded-llm-trading-agent" target="_blank" rel="noopener">GitHub</a></div>
- </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/v2v.jpg?v=3" alt=""></div><span class="badge">SUMO · ns-3</span></div>
- <div>
-  <p class="title">V2V Communication Delay in CAV Platoons: SUMO + ns-3 Pipeline and Dataset</p>
-  <p class="venue">Independent · 2025 · Preprint</p>
-  <p class="desc">An end-to-end SUMO &rarr; ns-3 co-simulation pipeline: six five-vehicle CAV platoons on a 3&times;3 grid, IEEE 802.11p V2V communication, and an open dataset of 27,913 received packets. A leakage-free analysis shows the channel saturates within seconds (median delay about 420 ms) and identifies what drives delay.</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/v2v-delay-sumo-ns3" target="_blank" rel="noopener">GitHub</a><a href="https://dx.doi.org/10.2139/ssrn.5628790" target="_blank" rel="noopener">Preprint</a></div>
- </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/banready.jpg?v=3" alt=""></div><span class="badge">App</span></div>
- <div>
-  <p class="title">BanReady: Snow-Ban Parking Assistant</p>
-  <p class="venue">WPI i3 Lab Demo Day · Fall 2026 · Finalist</p>
-  <p class="desc">A working app prototype that shows Worcester drivers where they can legally park during winter snow bans, estimates the chance of finding a legal space on storm nights, and suggests free lots and garages within a short walk.</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/BanReady" target="_blank" rel="noopener">GitHub</a></div>
- </div>
-</div>
-<div class="pub">
- <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/salary.jpg?v=3" alt=""></div><span class="badge">Statistics</span></div>
- <div>
-  <p class="title">Salary Disclosure and Job-Posting Engagement</p>
-  <p class="venue">DS 502 Statistical Methods for ML, WPI · Fall 2026 · Team project</p>
-  <p class="desc">Analyzed 123,849 LinkedIn job postings with regression (company-clustered standard errors), Ridge and Lasso. Postings that disclose salary receive about 10% more views, and the effect grows with seniority, reaching 36% for executive roles.</p>
-  <div class="btns"><a href="https://github.com/syeda-tamzida/salary-disclosure-job-engagement" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/syeda-tamzida/salary-disclosure-job-engagement/blob/main/report/progress_report.pdf" target="_blank" rel="noopener">Report</a></div>
- </div>
-</div></main>
+</article>
+<p class="section-label">Publications</p>
+<div class="section-intro"><h2>Papers</h2><a class="more" href="https://scholar.google.com/citations?user=PxQRnjsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar &#8599;</a></div>
+<div class="plist"><a class="pitem" href="https://doi.org/10.1038/s41598-026-68706-0" target="_blank" rel="noopener"><span class="pyear">2026</span><div><h4>Concrete surface deterioration detection and classification using YOLO26n: An AI-driven approach</h4><p><span class="me">Akter, S. T.</span>, Lamun, S. S., Zisan, M. B., &amp; Rahman, M. A.</p><span class="pvenue">Scientific Reports</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://github.com/syeda-tamzida/seismic-risk-chattogram-xai" target="_blank" rel="noopener"><span class="pyear">2026</span><div><h4>Seismic Risk Assessment in Chattogram: An Explainable Machine Learning Approach</h4><p>Sultana, S., Shafique, S., <span class="me">Akter, S. T.</span>, Roy, C., Khan, A. M., &amp; Zisan, M. B.</p><span class="pvenue">IEEE iCONEECT</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://doi.org/10.1109/QPAIN69676.2026.11546352" target="_blank" rel="noopener"><span class="pyear">2026</span><div><h4>Machine Learning Based CO<sub>2</sub> Emission Prediction at an Urban Intersection under Heterogeneous Traffic Using SUMO Microsimulation</h4><p><span class="me">Akter, S. T.</span>, Lamun, S. S. I., Ahmed, E., Sarkar, S., Roy, C.</p><span class="pvenue">IEEE QPAIN</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://doi.org/10.1016/j.rineng.2025.108140" target="_blank" rel="noopener"><span class="pyear">2025</span><div><h4>Machine learning in travel mode choice studies: A systematic literature review of applications, methods, and challenges</h4><p>Hassan, M., Kabir, M. E., <span class="me">Akter, S. T.</span>, Shraban, S. S., Basaruddin, K. S., &amp; Islam, M. A.</p><span class="pvenue">Results in Engineering</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://doi.org/10.1109/IICAIET67254.2025.11265593" target="_blank" rel="noopener"><span class="pyear">2025</span><div><h4>Explainable Machine Learning for Understanding Trip Mode Choice: Evidence from the 2022 U.S. National Household Travel Survey</h4><p>Hassan, M., <span class="me">Akter, S. T.</span>, Lamun, S. S. I., Bhuiyan, T., Hassan, M. M.</p><span class="pvenue">IEEE IICAIET</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://doi.org/10.1109/SPICSCON69221.2025.11504226" target="_blank" rel="noopener"><span class="pyear">2025</span><div><h4>Explaining Household Access to Heavy Rail Services Using Interpretable Machine Learning: Evidence from the 2022 U.S. National Household Travel Survey</h4><p>Lamun, S. S. I., <span class="me">Akter, S. T.</span>, Tahsin, J., Sarkar, S.</p><span class="pvenue">IEEE SPICSCON</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://www.researchgate.net/publication/395230963_Evaluation_of_Concrete_Strength_by_Using_Fly_Ash_and_Brick_Kiln_Ash_as_a_Partial_Replacement_for_Cement" target="_blank" rel="noopener"><span class="pyear">2025</span><div><h4>Evaluation of Concrete Strength by Using Fly Ash and Brick Kiln Ash as a Partial Replacement for Cement</h4><p><span class="me">Akter, S. T.</span>, Biswas, D., Debnath, A., Zisan, M. B.</p><span class="pvenue">ICERIE</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://dx.doi.org/10.2139/ssrn.6002394" target="_blank" rel="noopener"><span class="pyear">In review</span><div><h4>Non-Destructive Corrosion Assessment of Reinforced Concrete Using Machine Learning and Multimodal Surface Data</h4><p><span class="me">Akter, S. T.</span>, et al.</p><span class="pvenue">Under review at Advances in Civil Engineering</span></div><span class="parrow">&#8599;</span></a><a class="pitem" href="https://drive.google.com/file/d/11IZLD1PHiMUmfwVvhPO8S80DtDUedo6k/view?usp=sharing" target="_blank" rel="noopener"><span class="pyear">In review</span><div><h4>Traffic Signal Control Optimization for Heterogeneous Traffic Using Reinforcement Learning</h4><p><span class="me">Akter, S. T.</span>, et al.</p><span class="pvenue">Under review at Journal of Traffic and Transportation Engineering</span></div><span class="parrow">&#8599;</span></a></div>
+<p class="sub" style="margin-top:14px">More projects, including LLM agents, apps and simulation studies, are on the <a href="projects.html">Projects</a> page.</p>
+</main>
 <footer>&copy; 2026 Syeda Tamzida Akter &middot; Photo credits (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Centro_Transit_Hub,_Syracuse,_New_York_-_20220419.jpg" target="_blank" rel="noopener">Centro Transit Hub</a> by Andre Carrotflower (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Dhaka_City_Banani_1.jpg" target="_blank" rel="noopener">Dhaka City Banani</a> by IbnSina20 (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Fly_Ash_FHWA_dot_gov.jpg" target="_blank" rel="noopener">Fly ash</a>, U.S. FHWA (public domain).</footer>
 </body>
 </html>
