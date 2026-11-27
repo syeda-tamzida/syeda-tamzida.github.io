@@ -78,6 +78,8 @@ blockquote{margin:16px 0 0;border-left:3px solid var(--acc);background:var(--acc
 .fields article{border-top:1px solid var(--line);padding-top:12px}
 .fields h3{font-size:19px}
 .fields p{font-size:14px;color:var(--soft);margin:0}
+.illus{margin:44px auto 0;max-width:900px}
+.ic{display:block;width:44px;height:44px;margin-bottom:12px}
 .layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .layers article{border-top:2px solid var(--ink);padding-top:14px}
 .layers span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
@@ -233,6 +235,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <blockquote>The goal: split every comment into separate requests, give each one a type planners recognise, and record whether the rider supports the proposal as its own field.</blockquote>
     </div>
   </div>
+  <figure class="illus">
+    <div class="figbox">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Illustration: one rider comment contains three different requests and an opinion about the plan, each highlighted in a different colour and pulled out as a separate card">
+        <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker></defs>
+        <g font-family="Arial" fill="#1f2933">
+          <path d="M30 40 h400 a14 14 0 0 1 14 14 v150 a14 14 0 0 1 -14 14 h-330 l-34 30 v-30 h-36 a14 14 0 0 1 -14 -14 v-150 a14 14 0 0 1 14 -14z" fill="#fff" stroke="#1f2933" stroke-width="2.5"/>
+          <text x="52" y="70" font-size="12" fill="#5b6670" font-weight="700" letter-spacing="1">ONE RIDER COMMENT</text>
+          <rect x="50" y="86" width="196" height="26" fill="#f6dadd"/><rect x="50" y="122" width="150" height="26" fill="#d6ecef"/><rect x="232" y="122" width="190" height="26" fill="#fbe8bf"/><rect x="50" y="158" width="250" height="26" fill="#e3e7ea"/>
+          <g font-size="17" font-family="Georgia,serif">
+            <text x="56" y="105">“Don't cut the 12 bus,</text><text x="252" y="105" fill="#5b6670">I ride it daily.</text>
+            <text x="56" y="141">add a stop at Elm,</text><text x="206" y="141" fill="#5b6670">and</text><text x="238" y="141">fix the sidewalk there.</text>
+            <text x="56" y="177">Honestly the new plan is worse.”</text>
+          </g>
+          <g stroke="#1f2933" stroke-width="2" fill="none" marker-end="url(#ar3)"><path d="M452 99 C520 99 540 62 600 62"/><path d="M452 135 C520 135 540 124 600 124"/><path d="M452 140 C520 150 540 186 600 186"/><path d="M452 172 C520 190 540 246 600 246"/></g>
+          <g font-size="14">
+            <rect x="604" y="40" width="270" height="44" rx="4" fill="#fff" stroke="#9b2335" stroke-width="2.5"/><text x="620" y="58" font-weight="700" fill="#9b2335">Request</text><text x="620" y="76" fill="#5b6670">keep a route</text>
+            <rect x="604" y="102" width="270" height="44" rx="4" fill="#fff" stroke="#007680" stroke-width="2.5"/><text x="620" y="120" font-weight="700" fill="#007680">Request</text><text x="620" y="138" fill="#5b6670">add a stop at a named street</text>
+            <rect x="604" y="164" width="270" height="44" rx="4" fill="#fff" stroke="#c98a12" stroke-width="2.5"/><text x="620" y="182" font-weight="700" fill="#a06d0a">Request</text><text x="620" y="200" fill="#5b6670">fix walking access to the stop</text>
+            <rect x="604" y="226" width="270" height="44" rx="4" fill="#1f2933"/><text x="620" y="244" font-weight="700" fill="#fff">Stance</text><text x="620" y="262" fill="#c9d1d6">opposes the proposal</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption>One comment, three requests and an opinion about the plan. A single label would blur them together. Invented example.</figcaption>
+  </figure>
 </section>
 
 <section class="case" id="types">
@@ -330,6 +357,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lead">Keeping service comes first. Most requests are about whether a route serves riders at all, above all keeping the service they have today.</p>
     <blockquote style="margin-top:0">Wanting more is not the same as objecting. Many riders asking for better service are not against the plan; they want it adjusted. Keeping stance separate from the request makes this visible.</blockquote>
   </div>
+    <figure class="illus">
+    <div class="figbox">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Illustration: a balance scale tipping toward keeping existing service, with improving service on the lighter side">
+        <g font-family="Arial" fill="#1f2933">
+          <path d="M450 270 L450 70" stroke="#1f2933" stroke-width="8" stroke-linecap="round"/>
+          <path d="M380 276 h140" stroke="#1f2933" stroke-width="10" stroke-linecap="round"/>
+          <g transform="rotate(-9 450 70)">
+            <path d="M190 70 h520" stroke="#1f2933" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="450" cy="70" r="12" fill="#9b2335"/>
+          </g>
+          <g stroke="#7a8892" stroke-width="2"><path d="M195 111 L150 200 M195 111 L240 200"/><path d="M705 29 L660 118 M705 29 L750 118"/></g>
+          <path d="M130 200 h130 a65 26 0 0 1 -130 0z" fill="#9b2335"/>
+          <path d="M640 118 h130 a65 26 0 0 1 -130 0z" fill="#c9d1d6"/>
+          <g transform="translate(160 150)"><rect width="70" height="40" rx="7" fill="#fff" stroke="#9b2335" stroke-width="3"/><rect x="8" y="8" width="22" height="14" rx="2" fill="#f6dadd"/><rect x="40" y="8" width="22" height="14" rx="2" fill="#f6dadd"/><circle cx="16" cy="42" r="6" fill="#1f2933"/><circle cx="54" cy="42" r="6" fill="#1f2933"/></g>
+          <g transform="translate(683 80)" fill="none" stroke="#007680" stroke-width="3.5" stroke-linecap="round"><circle cx="22" cy="20" r="16" fill="#fff"/><path d="M22 10 v10 l7 5"/></g>
+          <text x="195" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#9b2335">Keep the service I have</text>
+          <text x="705" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#007680">Make service better</text>
+          <text x="705" y="192" text-anchor="middle" font-size="13" fill="#5b6670">more often, later, less crowded</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>What riders ask for most: keeping today's service outweighs asking for better service. Illustrative, not to scale.</figcaption>
+  </figure>
   <div class="finds">
     <article class="key"><h3>Then how service runs</h3><p>The next most common requests are about how service runs once it exists.</p></article>
     <article class="key"><h3>Losing service draws opposition</h3><p>Requests about losing service, connections or a safe walk to the stop come with opposition to the draft much more often than requests to improve service.</p></article>
@@ -446,9 +496,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="label">Why it matters</p>
     <h2>Public engagement becomes evidence when it can be sorted, mapped and checked.</h2>
     <div class="cols">
-      <div><h3>For agencies</h3><p>Traceable summaries of what riders asked for on each route, ready for a planning meeting.</p></div>
-      <div><h3>For equity</h3><p>Access needs, such as mobility or affordability, surface on their own instead of being buried in long comments.</p></div>
-      <div><h3>For research</h3><p>A path from what people say about their trips to travel-behaviour and scenario models of a redesigned network.</p></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="24" height="30" rx="3" fill="none" stroke="#9b2335" stroke-width="3"/><path d="M14 18h12M14 24h12M14 30h8" stroke="#9b2335" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="14" r="6" fill="#9b2335"/><path d="M36 20v22" stroke="#1f2933" stroke-width="3"/></svg><h3>For agencies</h3><p>Traceable summaries of what riders asked for on each route, ready for a planning meeting.</p></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="9" r="4.5" fill="#007680"/><path d="M20 15v14h11l5 11" fill="none" stroke="#007680" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24a11 11 0 1 0 15 12" fill="none" stroke="#1f2933" stroke-width="3" stroke-linecap="round"/></svg><h3>For equity</h3><p>Access needs, such as mobility or affordability, surface on their own instead of being buried in long comments.</p></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 36L22 20l10 8 8-16" fill="none" stroke="#1f2933" stroke-width="3" stroke-linejoin="round"/><g fill="#fff" stroke="#9b2335" stroke-width="3"><circle cx="10" cy="36" r="4"/><circle cx="22" cy="20" r="4"/><circle cx="32" cy="28" r="4"/><circle cx="40" cy="12" r="4"/></g></svg><h3>For research</h3><p>A path from what people say about their trips to travel-behaviour and scenario models of a redesigned network.</p></div>
     </div>
   </div>
 </section>
