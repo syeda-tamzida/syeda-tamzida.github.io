@@ -80,6 +80,25 @@ blockquote{margin:16px 0 0;border-left:3px solid var(--acc);background:var(--acc
 .fields p{font-size:14px;color:var(--soft);margin:0}
 .illus{margin:44px auto 0;max-width:900px}
 .ic{display:block;width:44px;height:44px;margin-bottom:12px}
+.callout{border-top:2px solid var(--acc);padding-top:14px}
+.callout strong{display:block;font-family:Georgia,serif;font-weight:500;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--acc);margin-bottom:8px}
+.callout span{font-size:14.5px;color:var(--soft)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:44px;align-items:start}
+.vbars{display:flex;flex-direction:column;gap:11px}
+.vb{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:14px}
+.vb .t{height:12px;background:var(--grey)}
+.vb .t i{display:block;height:100%;background:var(--ink)}
+.vb.hi .t i{background:var(--acc)}
+.vb b{text-align:right;font-variant-numeric:tabular-nums}
+.cmp{display:flex;flex-direction:column;gap:16px}
+.cr .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.cr .l b{font-variant-numeric:tabular-nums}
+.cr .t{height:10px;background:var(--grey);margin-bottom:4px}
+.cr .t i{display:block;height:100%}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:14px}
+.legend2 i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.vb{grid-template-columns:minmax(0,1fr) 3.4em}.vb .t{grid-column:1/-1;grid-row:2}}
 .layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .layers article{border-top:2px solid var(--ink);padding-top:14px}
 .layers span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
@@ -155,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header class="top"><div class="wrap">
   <a href="../" style="text-decoration:none"><b>Syeda Tamzida Akter</b></a>
-  <nav aria-label="Sections"><a href="#problem">Problem</a><a href="#how">Methods</a><a href="#findings">Results</a><a href="#interface">Dashboard</a><a href="#reddit">Companion study</a><a href="../">Portfolio ↗</a></nav>
+  <nav aria-label="Sections"><a href="#problem">Problem</a><a href="#how">Methods</a><a href="#findings">Results</a><a href="#validation">Validation</a><a href="#interface">Dashboard</a><a href="#reddit">Companion study</a><a href="../">Portfolio ↗</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -386,11 +405,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <article><h3>Concern does not simply follow cuts</h3><p>How much walking coverage a route loses only weakly predicts how strongly its riders ask to keep it, so coverage maps alone miss where riders push back.</p></article>
     <article><h3>No guessing on places</h3><p>Places the system cannot confirm go to human review instead of onto the map, keeping planner counts trustworthy.</p></article>
   </div>
-  <p class="small" style="margin-top:28px">Model results under validation against hand-coded comments; findings may change before publication.</p>
+  <p class="small" style="margin-top:28px">Model results from the full run; see the validation section for how they compare with hand coding.</p>
+</section>
+
+<section class="case" id="validation">
+  <div class="head"><p class="num">05</p><div><p class="label">Validation</p><h2>Checking the model against a human coder.</h2></div></div>
+  <div class="two">
+    <div>
+      <p class="lead">The updated ten-type taxonomy was run on the full comment set. A sample of comments was then coded by hand, and every field the model filled in was compared with the human answer.</p>
+      <p class="detail" style="margin-top:16px">“Exact match” is strict: the model has to find every request in a comment and add nothing extra. Places and stance are scored per comment.</p>
+    </div>
+    <div class="callout" style="margin-top:0"><strong>85%</strong><span>of comments: the places the model found agree with the human coder.</span></div>
+  </div>
+  <div class="vgrid">
+    <div>
+      <p class="label" style="margin-bottom:10px">Agreement with hand coding · new taxonomy</p>
+      <div class="vbars" id="vbars"></div>
+      <p class="small" style="margin-top:10px">98 hand-coded comments (stance: the 81 written about the draft plan). Stance agreement has Cohen's κ = 0.65.</p>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:10px">Previous labels vs. new taxonomy · same comments</p>
+      <div class="cmp" id="cmp"></div>
+      <div class="legend2"><span><i style="background:#c9d1d6"></i>Previous 14 flat labels</span><span><i style="background:var(--acc)"></i>New ten-type taxonomy</span></div>
+      <p class="small" style="margin-top:10px">Both scored at the same level of detail on the 49 hand-coded comments that have results from both versions. Recall rose most: the new taxonomy misses fewer of the requests a person finds. With this sample the gain is not yet statistically significant (McNemar p = 0.63); the remaining coded comments will be run through the previous version to complete the comparison.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:24px">One human coder, so these figures measure agreement with that coder rather than inter-annotator reliability. A second coder is the next validation step.</p>
 </section>
 
 <section class="case" id="loss">
-  <div class="head"><p class="num">05</p><div><p class="label">Service loss</p><h2>Matching what riders say to the service they would lose.</h2></div></div>
+  <div class="head"><p class="num">06</p><div><p class="label">Service loss</p><h2>Matching what riders say to the service they would lose.</h2></div></div>
   <div class="two">
     <figure>
       <div class="figbox">
@@ -434,14 +478,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <section class="case" id="interface">
-  <div class="head"><p class="num">06</p><div><p class="label">The interface</p><h2>Comment Compass puts the results in a planner's hands.</h2></div></div>
+  <div class="head"><p class="num">07</p><div><p class="label">The interface</p><h2>Comment Compass puts the results in a planner's hands.</h2></div></div>
   <p class="lead" style="max-width:820px;margin-bottom:44px">The research comes with a working dashboard. Instead of a spreadsheet of labels, agency staff get views that answer the questions they actually ask during a redesign.</p>
   <div class="shots" id="shots"></div>
   <p class="small" style="margin-top:8px">Interface views recreated from the Comment Compass dashboard with sample routes, places and comments; no real data is shown.</p>
 </section>
 
 <section class="case" id="reddit">
-  <div class="head"><p class="num">07</p><div><p class="label">Companion study · CS 554 Natural Language Processing, WPI · Fall 2026 – ongoing</p><h2>Distinguishing semantic novelty from domain shift in transportation feedback.</h2></div></div>
+  <div class="head"><p class="num">08</p><div><p class="label">Companion study · CS 554 Natural Language Processing, WPI · Fall 2026 – ongoing</p><h2>Distinguishing semantic novelty from domain shift in transportation feedback.</h2></div></div>
   <div class="two">
     <div>
       <p class="lead">Riders don't only write to transit agencies; they argue about buses on Reddit too. This study brings the two voices onto one line: Pittsburgh's public comments and Reddit threads from cities across North America.</p>
@@ -479,7 +523,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <section class="case">
-  <div class="head"><p class="num">08</p><div><p class="label">My contribution</p><h2>I built the system end to end, from taxonomy to the planner's view.</h2></div></div>
+  <div class="head"><p class="num">09</p><div><p class="label">My contribution</p><h2>I built the system end to end, from taxonomy to the planner's view.</h2></div></div>
   <div class="grid4">
     <article><h3>Request taxonomy</h3><p>Implemented the two-level request taxonomy with separate stance and ran it on the full comment set.</p></article>
     <article><h3>Place matching</h3><p>Designed a layered place matcher with a human-review tier and a regional road-name list.</p></article>
@@ -529,6 +573,10 @@ const bus='<svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><r
 const L=document.getElementById('line');
 L.style.setProperty('--p',((ST.findIndex(x=>x[1]==='now'))/ST.length*100).toFixed(1)+'%');
 L.innerHTML=ST.map(x=>`<div class="stop ${x[1]}"><div class="bus">${x[1]==='now'?bus:''}</div><div class="st"></div><div><b>${esc(x[0])}</b><span class="tag">${x[1]==='done'?'Done':x[1]==='now'?'You are here':'Next stop'}</span><span class="d">${esc(x[2])}</span></div></div>`).join('');
+const V=[["Destination",88,1],["Any place named",85,1],["Stance on the proposal",78],["Route names",78],["Origin",76],["Number of requests",76],["Access needs",74],["Request types (exact)",63],["Subtypes (exact)",48]];
+document.getElementById('vbars').innerHTML=V.map(v=>`<div class="vb${v[2]?' hi':''}"><span>${esc(v[0])}</span><div class="t"><i style="width:${v[1]}%"></i></div><b>${v[1]}%</b></div>`).join('');
+const CM=[["Exact match",53,59],["Precision",63,71],["Recall",71,85],["F1 score",67,77]];
+document.getElementById('cmp').innerHTML=CM.map(c=>`<div class="cr"><div class="l"><span>${esc(c[0])}</span><b>${c[1]}% → ${c[2]}%</b></div><div class="t"><i style="width:${c[1]}%;background:#c9d1d6"></i></div><div class="t"><i style="width:${c[2]}%;background:var(--acc)"></i></div></div>`).join('');
 }
 </script>
 </body>
