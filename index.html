@@ -211,6 +211,22 @@
 <article class="rproj">
  <div class="rnum">05</div>
  <div>
+  <div class="rmeta"><span>LLMs · V2X safety testing · CARLA</span><span>Independent · Prototype</span></div>
+  <div class="rtop">
+   <div>
+    <h3>Can LLMs Reason About When V2X Communication Fails?</h3>
+    <p class="rsum">A CARLA prototype that asks GPT-4o to act like a safety engineer: form causal hypotheses about how missing or wrong V2X messages could make an intersection-collision warning fail, then find those failures in simulation. A failure counts only if the vehicle using V2X crashes while an identical twin with perfect information stays safe.</p>
+    <div class="why"><strong>Why it matters for connected vehicles</strong>Safety applications are hard to test because real failures are rare and depend on split-second timing. The study shows that grounded LLM reasoning finds the true cause, a vehicle that is silent at first radio contact, precisely, but needs numeric search to find when it happens.</div>
+   </div>
+   <figure class="rfig"><img src="assets/thumbs/v2x_failure.jpg?v=1" alt="Top-down CARLA view of a junction where a crossing car approaches the ego vehicle"><figcaption>CARLA Town05 · Intersection Movement Assist · Twin check</figcaption></figure>
+  </div>
+  <div class="metrics"><div><strong>5.4 vs 1.0</strong><span>verified failures per seed (vs random)</span></div><div><strong>96% vs 74%</strong><span>fast-check failures confirmed in CARLA</span></div><div><strong>11 vs 19</strong><span>distinct failures: precise, less diverse</span></div><div><strong>5 seeds</strong><span>same simulation budget</span></div></div>
+  <div class="rlinks"><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery" target="_blank" rel="noopener">Code &amp; data &#8599;</a><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery/blob/main/figures/carla_replay.mp4" target="_blank" rel="noopener">CARLA replay &#8599;</a></div>
+ </div>
+</article>
+<article class="rproj">
+ <div class="rnum">06</div>
+ <div>
   <div class="rmeta"><span>Computer vision · Infrastructure monitoring</span><span>First author · Scientific Reports</span></div>
   <div class="rtop">
    <div>

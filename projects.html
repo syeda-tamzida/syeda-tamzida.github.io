@@ -28,6 +28,15 @@
 <main>
 <h1 class="name" style="font-size:40px"><b>Projects</b></h1><p class="sub">(code for all projects on <a href="https://github.com/syeda-tamzida" target="_blank" rel="noopener">GitHub</a>)</p><h3 class="group">LLMs &amp; NLP</h3>
 <div class="pub">
+ <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/v2x_failure.jpg?v=1" alt=""></div><span class="badge">LLM · V2X</span></div>
+ <div>
+  <p class="title">Can LLMs Reason About <i>When</i> V2X Communication Fails? Grounded LLM Hypotheses for Safety Testing in CARLA</p>
+  <p class="venue">Independent research prototype · Nov 2026</p>
+  <p class="desc">GPT-4o proposes causal hypotheses about how dropped, delayed, frozen or wrong V2X messages could make an Intersection Movement Assist application fail, and each test is run twice in CARLA: once with V2X and once as a twin with perfect information. Plain GPT-4o did no better than random testing; grounded with a timeline, the receiver rules and simulation feedback, and paired with a timing search, it found 5.4 verified failures per seed (random: 1.0), and 96% of its quick-check failures held up in CARLA (vs 74% for random with the same search). Every failure shared one cause: no message during the first seconds of radio contact. The trade-off is coverage: 11 distinct failures versus 19.</p>
+  <div class="btns"><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery/blob/main/figures/carla_replay.mp4" target="_blank" rel="noopener">CARLA replay</a></div>
+ </div>
+</div>
+<div class="pub">
  <div class="thumbcol"><div class="thumb"><img src="assets/thumbs/reddit.jpg?v=3" alt=""></div><span class="badge">NLP · LLM</span></div>
  <div>
   <p class="title">Open-World Transit Feedback from Reddit</p>
