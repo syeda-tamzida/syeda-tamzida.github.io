@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,500;1,700&family=Roboto+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <nav class="nav"><div class="nav-inner">
@@ -215,12 +215,12 @@
   <div class="rtop">
    <div>
     <h3>V2V Communication Delay in CAV Platoons</h3>
-    <p class="rsum">An end-to-end SUMO → ns-3 pipeline that couples vehicle mobility with IEEE 802.11p wireless simulation for six connected-vehicle platoons, with an open packet-level dataset and a leakage-free analysis of what drives delay.</p>
-    <div class="why"><strong>Why it matters for connected vehicles</strong>Safety messages are only useful if they arrive on time. The pipeline shows how quickly dense V2V messaging saturates the channel.</div>
+    <p class="rsum">An end-to-end SUMO → ns-3 pipeline that couples vehicle mobility with IEEE 802.11p wireless simulation for six connected-vehicle platoons, with an open packet-level dataset. Version 2 logs every transmission and shows that the delay comes from how messages are sent: one broadcast per vehicle cuts the median from about 410 ms to 0.3 ms and delivers nearly every message within 50 m.</p>
+    <div class="why"><strong>Why it matters for connected vehicles</strong>Safety messages are only useful if they arrive on time. The experiments separate real channel limits from simulation choices, such as all-pairs unicast and ns-3's default 51 m radio range, that can make V2V look far worse than it is.</div>
    </div>
-   <figure class="rfig"><img src="assets/thumbs/v2v.jpg?v=3" alt=""><figcaption>SUMO mobility · ns-3 802.11p · Packet dataset</figcaption></figure>
+   <figure class="rfig"><video src="assets/video/v2v_platoons.mp4?v=3" poster="assets/thumbs/v2v_platoons.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Animation of six CAV platoons on the grid with their V2V links, and median delay over time for unicast and broadcast messaging"></video><figcaption>6 platoons · lines = unicast messages received</figcaption></figure>
   </div>
-  <div class="pipe"><div><b>Mobility</b><span>SUMO · 3×3 grid · 30 CAVs</span></div><i>&rarr;</i><div><b>Communication</b><span>ns-3 · IEEE 802.11p</span></div><i>&rarr;</i><div><b>Analysis</b><span>27,913 packets · ~420 ms median delay</span></div></div>
+  <div class="pipe"><div><b>Mobility</b><span>SUMO · 3×3 grid · 30 CAVs</span></div><i>&rarr;</i><div><b>Communication</b><span>ns-3 · IEEE 802.11p</span></div><i>&rarr;</i><div><b>Version 2</b><span>Every message logged · 0.3 ms broadcast delay</span></div></div>
   <div class="rlinks"><a href="https://github.com/syeda-tamzida/v2v-delay-sumo-ns3" target="_blank" rel="noopener">Code & data &#8599;</a><a href="https://dx.doi.org/10.2139/ssrn.5628790" target="_blank" rel="noopener">Preprint &#8599;</a></div>
  </div>
 </article>
