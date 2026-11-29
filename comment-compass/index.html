@@ -186,52 +186,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){header.top nav{display:none}.proof{grid-template-columns:minmax(0,1fr)}.proof div,.proof div+div{padding:16px 0;border-left:0;border-top:1px solid var(--line)}.proof div:first-child{border-top:0}.head{grid-template-columns:minmax(0,1fr);gap:4px}.layers,.grid4{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ---- Try-it showcase (dark band, full bleed) ---- */
-.try{margin:clamp(28px,4vw,48px) calc(50% - 50vw) 0;background:#0f2128;color:#eef4f6;padding:clamp(48px,7vw,96px) 0;position:relative;overflow:hidden}
-.try::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% 10%,rgba(155,35,53,.35),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(0,118,128,.28),transparent 60%);pointer-events:none}
-.try .in{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(18px,6vw,80px)}
-.try .top2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
-.try .badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#9fe3c9;border:1px solid rgba(159,227,201,.35);padding:6px 12px;border-radius:999px;margin-bottom:18px}
-.try .badge i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 rgba(61,220,151,.7)}
-@media(prefers-reduced-motion:no-preference){.try .badge i{animation:live 1.8s infinite}}
-@keyframes live{0%{box-shadow:0 0 0 0 rgba(61,220,151,.7)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
-.try h2{color:#fff;font-size:clamp(34px,4.8vw,60px)}
-.try .tl{font-family:Georgia,serif;font-size:clamp(18px,1.9vw,21px);line-height:1.5;color:#cfdde2;margin:18px 0 26px}
-.try .cta{display:inline-flex;align-items:center;gap:10px;background:#c8314a;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:16px 26px;border-radius:3px;box-shadow:0 10px 30px rgba(200,49,74,.35);transition:transform .15s,box-shadow .15s,background .15s}
-.try .cta:hover{background:#d93d57;transform:translateY(-2px);box-shadow:0 14px 34px rgba(200,49,74,.45)}
-.try .cta span{transition:transform .15s}.try .cta:hover span{transform:translateX(4px)}
-.try .cta:focus-visible,.trycard:focus-visible,.fab:focus-visible{outline:3px solid #9fe3c9;outline-offset:3px}
-.try .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:13px;color:#9fb3ba}
-.try .meta b{color:#eef4f6;font-weight:700}
-.stage{position:relative;padding:0 0 46px 0}
-.browser{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);transform:perspective(1600px) rotateY(-6deg) rotateX(2deg);transform-origin:left center;transition:transform .4s}
-.stage:hover .browser{transform:perspective(1600px) rotateY(-2deg) rotateX(1deg)}
-.browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#e9eef0;border-bottom:1px solid #d6dee2}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:#f26d5f}.browser .bar i+i{background:#f6c344}.browser .bar i+i+i{background:#4cc260}
-.browser .bar span{margin-left:12px;flex:1;max-width:340px;height:18px;border-radius:9px;background:#fff;font:11px/18px Arial,sans-serif;color:#7a8a92;padding:0 10px;overflow:hidden;white-space:nowrap}
-.browser img{display:block;width:100%;height:auto}
-.pop{position:absolute;right:-10px;bottom:0;width:46%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
-.pop img{display:block;width:100%;height:auto}
-.pop figcaption{position:absolute;left:10px;top:10px;background:#0f2128;color:#9fe3c9;font:700 10.5px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
-.trygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,60px)}
-.trycard{display:flex;flex-direction:column;text-decoration:none;color:#eef4f6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;transition:transform .2s,background .2s,border-color .2s}
-.trycard:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);border-color:rgba(159,227,201,.5)}
-.trycard .th{aspect-ratio:16/8;overflow:hidden;background:#fff}
-.trycard .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .4s}
-.trycard:hover .th img{transform:scale(1.04)}
-.trycard .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.trycard .n{font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fe3c9}
-.trycard h3{color:#fff;font-size:20px;margin:0}
-.trycard p{font-size:14px;color:#b9c9cf;margin:0}
-.trycard .go{margin-top:auto;padding-top:8px;font-weight:700;font-size:13.5px;color:#fff}
-@media(max-width:900px){.try .top2{grid-template-columns:minmax(0,1fr)}.trygrid{grid-template-columns:minmax(0,1fr)}.browser{transform:none}.stage:hover .browser{transform:none}.pop{width:52%;right:0}}
-@media(max-width:560px){.stage{display:none}.try .meta{font-size:12.5px}}
 /* ---- Floating try button ---- */
 .fab{position:fixed;right:20px;bottom:20px;z-index:20;display:inline-flex;align-items:center;gap:10px;background:#9b2335;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 18px 13px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
 .fab.on{opacity:1;transform:none;pointer-events:auto}
 .fab:hover{background:#b02a40}
+.fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .fab i{width:9px;height:9px;border-radius:50%;background:#3ddc97;flex:none}
-@media(prefers-reduced-motion:reduce){.fab,.browser,.trycard,.trycard .th img,.try .cta{transition:none}}
+@media(prefers-reduced-motion:reduce){.fab{transition:none}}
 /* ---- Nav pill + clickable dashboard cards ---- */
 header.top nav a.navcta{background:var(--acc);color:#fff;padding:4px 11px;border-radius:999px;font-weight:700}
 header.top nav a.navcta:hover{color:#fff;opacity:.9}
@@ -315,29 +276,6 @@ a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:70
   <div><strong>No guessing on places</strong><span>Uncertain places go to a person for review</span></div>
 </section>
 
-
-<section class="try" id="try" aria-labelledby="try-h">
- <div class="in">
-  <div class="top2">
-   <div>
-    <span class="badge"><i></i>Live demo · free · no sign-in</span>
-    <h2 id="try-h">Don't just read about it. Try the dashboard.</h2>
-    <p class="tl">Explore what 7,196 riders asked Pittsburgh's transit agency for, route by route, and watch a single comment turn into a planning-ready record.</p>
-    <a class="cta" href="dashboard/">Open the live dashboard <span aria-hidden="true">→</span></a>
-    <div class="meta"><span><b>8</b> interactive views</span><span><b>124</b> routes</span><span><b>25</b> sample comments to analyse</span><span>Runs in your browser</span></div>
-   </div>
-   <a class="stage" href="dashboard/" aria-label="Open the live dashboard">
-    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>syeda-tamzida.github.io/comment-compass/dashboard</span></div><img src="img/try_planner.jpg" width="1600" height="1000" alt="Comment Compass dashboard, Planner Summary view: 7,196 comments, 9,687 actionable requests, 124 routes and key findings with links to the comments behind them" loading="lazy"></div>
-    <figure class="pop"><img src="img/try_review.jpg" width="1600" height="1000" alt="Comment Review view: one rider comment turned into route, requested action, target, trip and stance" loading="lazy"><figcaption>One comment → one record</figcaption></figure>
-   </a>
-  </div>
-  <div class="trygrid">
-   <a class="trycard" href="dashboard/#planner"><div class="th"><img src="img/try_planner.jpg" alt="" loading="lazy"></div><div class="tx"><span class="n">Try 1 · Planner Summary</span><h3>See what riders asked for</h3><p>Pick a route and click any number to read the comments behind it.</p><span class="go">Open Planner Summary →</span></div></a>
-   <a class="trycard" href="dashboard/#walkthrough"><div class="th"><img src="img/try_review.jpg" alt="" loading="lazy"></div><div class="tx"><span class="n">Try 2 · Comment Review</span><h3>Turn a comment into a record</h3><p>Choose one of 25 sample comments and see each request, place and stance pulled out.</p><span class="go">Open Comment Review →</span></div></a>
-   <a class="trycard" href="dashboard/#map"><div class="th"><img src="img/try_map.jpg" alt="" loading="lazy"></div><div class="tx"><span class="n">Try 3 · Comment Map</span><h3>See where riders travel</h3><p>Neighbourhoods sized by how often riders name them, with a live street map.</p><span class="go">Open Comment Map →</span></div></a>
-  </div>
- </div>
-</section>
 
 <section class="case" id="problem">
   <div class="head"><p class="num">01</p><div><p class="label">The problem</p><h2>Why rider comments are hard to use.</h2></div></div>
