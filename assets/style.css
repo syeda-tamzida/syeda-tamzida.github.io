@@ -59,7 +59,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:20px;color:#999;font-size:14p
 .rproj{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:30px 0;border-bottom:1px solid var(--line)}
 .rnum{font-size:20px;color:#a3302c;font-weight:400;padding-top:2px}
 .rmeta{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:#666;font-weight:500;margin-bottom:6px}
-.rtop{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+.rtop{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
 .rtop h3{font-size:26px;font-weight:400;margin:0 0 8px;line-height:1.25}
 .rsum{margin:0 0 12px;font-size:16px;color:#333}
 .why{background:#f5f7fa;border-left:3px solid var(--accent);padding:10px 14px;font-size:15px;color:#333}
