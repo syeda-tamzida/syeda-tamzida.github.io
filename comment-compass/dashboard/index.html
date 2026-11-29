@@ -114,8 +114,17 @@
         if (btn) btn.click();
       });
     }
-    var pb = document.querySelector('.nav-item[data-view="planner"]');
-    if (pb && !location.hash) setTimeout(function () { pb.click(); }, 0);
+    var want = (location.hash || "").replace(/^#/, "") || "planner";
+    var pb = document.querySelector('.nav-item[data-view="' + want.replace(/[^a-z]/g, "") + '"]') ||
+             document.querySelector('.nav-item[data-view="planner"]');
+    if (pb) setTimeout(function () {
+      pb.click();
+      if (want === "walkthrough") {
+        var dp = document.getElementById("demoPicker");
+        if (dp) { dp.scrollIntoView({block: "center"}); dp.style.outline = "3px solid #3ddc97"; dp.style.outlineOffset = "2px";
+          dp.addEventListener("change", function () { dp.style.outline = ""; }, {once: true}); }
+      }
+    }, 0);
     var bt = document.getElementById("batchInput");
     if (bt) bt.value = D.samples.slice(0, 6).map(function (s) { return s.comment.replace(/\s+/g, " "); }).join("\n");
   });
