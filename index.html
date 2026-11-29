@@ -179,6 +179,22 @@
 <article class="rproj">
  <div class="rnum">03</div>
  <div>
+  <div class="rmeta"><span>LLMs · V2X safety testing · CARLA</span><span>Independent · Prototype</span></div>
+  <div class="rtop">
+   <div>
+    <h3>Can LLMs Reason About When V2X Communication Fails?</h3>
+    <p class="rsum">A CARLA prototype that asks GPT-4o to act like a safety engineer: form causal hypotheses about how missing or wrong V2X messages could make an intersection-collision warning fail, then find those failures in simulation. A failure counts only if the vehicle using V2X crashes while an identical twin with perfect information stays safe.</p>
+    <div class="why"><strong>Why it matters for connected vehicles</strong>Safety applications are hard to test because real failures are rare and depend on split-second timing. The study shows that grounded LLM reasoning finds the true cause, a vehicle that is silent at first radio contact, precisely, but needs numeric search to find when it happens.</div>
+   </div>
+   <figure class="rfig"><video src="assets/video/v2x_replay.mp4" poster="assets/thumbs/v2x_failure.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-label="CARLA replay: the V2X vehicle loses messages at first contact and is hit; its ground-truth twin brakes and stays safe"></video><figcaption>CARLA Town05 · Intersection Movement Assist · Twin check</figcaption></figure>
+  </div>
+  <div class="metrics"><div><strong>5.4 vs 1.0</strong><span>verified failures per seed (vs random)</span></div><div><strong>96% vs 74%</strong><span>fast-check failures confirmed in CARLA</span></div><div><strong>11 vs 19</strong><span>distinct failures: precise, less diverse</span></div><div><strong>5 seeds</strong><span>same simulation budget</span></div></div>
+  <div class="rlinks"><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery" target="_blank" rel="noopener">Code &amp; data &#8599;</a><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery/blob/main/figures/carla_replay.mp4" target="_blank" rel="noopener">CARLA replay &#8599;</a></div>
+ </div>
+</article>
+<article class="rproj">
+ <div class="rnum">04</div>
+ <div>
   <div class="rmeta"><span>Reinforcement learning · Mixed traffic · Open benchmark</span><span>First author · Under review</span></div>
   <div class="rtop">
    <div>
@@ -193,7 +209,7 @@
  </div>
 </article>
 <article class="rproj">
- <div class="rnum">04</div>
+ <div class="rnum">05</div>
  <div>
   <div class="rmeta"><span>V2X · Co-simulation · Connected vehicles</span><span>First author · Preprint</span></div>
   <div class="rtop">
@@ -206,22 +222,6 @@
   </div>
   <div class="pipe"><div><b>Mobility</b><span>SUMO · 3×3 grid · 30 CAVs</span></div><i>&rarr;</i><div><b>Communication</b><span>ns-3 · IEEE 802.11p</span></div><i>&rarr;</i><div><b>Analysis</b><span>27,913 packets · ~420 ms median delay</span></div></div>
   <div class="rlinks"><a href="https://github.com/syeda-tamzida/v2v-delay-sumo-ns3" target="_blank" rel="noopener">Code & data &#8599;</a><a href="https://dx.doi.org/10.2139/ssrn.5628790" target="_blank" rel="noopener">Preprint &#8599;</a></div>
- </div>
-</article>
-<article class="rproj">
- <div class="rnum">05</div>
- <div>
-  <div class="rmeta"><span>LLMs · V2X safety testing · CARLA</span><span>Independent · Prototype</span></div>
-  <div class="rtop">
-   <div>
-    <h3>Can LLMs Reason About When V2X Communication Fails?</h3>
-    <p class="rsum">A CARLA prototype that asks GPT-4o to act like a safety engineer: form causal hypotheses about how missing or wrong V2X messages could make an intersection-collision warning fail, then find those failures in simulation. A failure counts only if the vehicle using V2X crashes while an identical twin with perfect information stays safe.</p>
-    <div class="why"><strong>Why it matters for connected vehicles</strong>Safety applications are hard to test because real failures are rare and depend on split-second timing. The study shows that grounded LLM reasoning finds the true cause, a vehicle that is silent at first radio contact, precisely, but needs numeric search to find when it happens.</div>
-   </div>
-   <figure class="rfig"><video src="assets/video/v2x_replay.mp4" poster="assets/thumbs/v2x_failure.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-label="CARLA replay: the V2X vehicle loses messages at first contact and is hit; its ground-truth twin brakes and stays safe"></video><figcaption>CARLA Town05 · Intersection Movement Assist · Twin check</figcaption></figure>
-  </div>
-  <div class="metrics"><div><strong>5.4 vs 1.0</strong><span>verified failures per seed (vs random)</span></div><div><strong>96% vs 74%</strong><span>fast-check failures confirmed in CARLA</span></div><div><strong>11 vs 19</strong><span>distinct failures: precise, less diverse</span></div><div><strong>5 seeds</strong><span>same simulation budget</span></div></div>
-  <div class="rlinks"><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery" target="_blank" rel="noopener">Code &amp; data &#8599;</a><a href="https://github.com/syeda-tamzida/llm-v2x-failure-discovery/blob/main/figures/carla_replay.mp4" target="_blank" rel="noopener">CARLA replay &#8599;</a></div>
  </div>
 </article>
 <article class="rproj">
