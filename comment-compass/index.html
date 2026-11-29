@@ -199,6 +199,54 @@ header.top nav a.navcta:hover{color:#fff;opacity:.9}
 a.mod{display:block;text-decoration:none;color:inherit;transition:background .15s}
 a.mod:hover{background:var(--grey)}
 a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--acc)}
+
+/* ---- Explained facts ---- */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:36px}
+.facts div{padding:20px 20px 20px 0}.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts strong{display:block;font-family:Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+.casebox{margin-top:36px;background:var(--grey);padding:clamp(20px,3vw,32px)}
+.casebox h3{margin-bottom:10px}.casebox p.label{color:var(--acc);font-size:11px}.casebox .facts div:first-child{padding-left:16px}.casebox p{font-size:15px;color:var(--ink);max-width:62em}.casebox p.s{color:var(--soft);font-size:13.5px;margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 36px;margin-top:44px}
+.nums article{border-top:2px solid var(--ink);padding-top:14px}
+.nums b.big{display:block;font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--acc);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.nums h3{font-size:18px}.nums p{font-size:14.5px;color:var(--soft);margin:0 0 8px}
+.nums p.plain{color:var(--ink);font-size:14px;border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
+.subhead{font-family:Georgia,serif;font-size:clamp(22px,2.6vw,30px);margin:56px 0 0;font-weight:500;letter-spacing:-.015em}
+.howread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:20px}
+.howread article{background:var(--grey);padding:18px 20px}.howread h3{font-size:17px}.howread p{font-size:14px;color:var(--soft);margin:0}
+/* ---- Service-loss map ---- */
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:14px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;font-size:14.5px;color:var(--soft)}
+.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 13px Arial,sans-serif}
+.steps li b{color:var(--ink)}
+.lmap{margin-top:40px;border:1px solid var(--line)}
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--grey);align-items:center}
+.ltabs span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-right:6px}
+.ltabs button{font:700 13px Arial,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.ltabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ltabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lbody{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+#lossmap{height:540px;background:#e9eef0}
+.lside{padding:20px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.lside h3{font-size:24px;margin:0}.lside .sub{font-size:13px;color:var(--soft);margin:6px 0 0}
+.lstats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.lstats div{background:var(--bg);padding:10px 12px}.lstats b{display:block;font-family:Georgia,serif;font-weight:500;font-size:22px;line-height:1.1}
+.lstats span{font-size:12px;color:var(--soft)}
+.lstats .red b{color:#c0392b}
+.lnote{font-size:14.5px;line-height:1.55;margin:0}
+.llegend{display:grid;gap:6px;font-size:12.5px;color:var(--soft);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.llegend i{display:inline-block;width:26px;height:10px;vertical-align:middle;margin-right:8px}
+.lpk{background:#fff;border:1px solid #c0392b;color:#8e2418;font:700 11px Arial,sans-serif;padding:3px 7px;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.lossmap-fallback{padding:40px;text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){padding-left:0;border-left:0}.nums,.howread{grid-template-columns:minmax(0,1fr)}.lbody{grid-template-columns:minmax(0,1fr)}.lside{border-left:0;border-top:1px solid var(--line)}#lossmap{height:420px}}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts div,.facts div+div{padding:14px 0;border-left:0;border-top:1px solid var(--line)}.facts div:first-child{border-top:0}}
+/* ---- Glossary ---- */
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
+.gloss div{border-top:1px solid var(--line);padding:14px 0}
+.gloss dt{font-family:Georgia,serif;font-size:18px;margin-bottom:4px}
+.gloss dd{margin:0;font-size:14.5px;color:var(--soft)}
+@media(max-width:700px){.gloss{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -311,6 +359,19 @@ a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:70
     </div>
     <figcaption>One comment, three requests and an opinion about the plan. A single label would blur them together. Invented example.</figcaption>
   </figure>
+
+  <div class="casebox">
+    <p class="label">The case study</p>
+    <h3>Pittsburgh's Bus Line Redesign</h3>
+    <p>Pittsburgh Regional Transit (PRT) is redesigning its whole bus network. It asked the public for feedback twice: first in an open round before any plan existed, then on its first draft map, <b>Draft Network 1.0</b>, which proposed new route codes, new alignments and some removed segments. Every comment arrived as free text, usually tied to a route.</p>
+    <div class="facts" style="margin-top:20px;background:var(--bg)">
+      <div><strong>7,202</strong><span>public comments in the dataset</span></div>
+      <div><strong>7,196</strong><span>processed by Comment Compass (6 could not be read)</span></div>
+      <div><strong>6,116</strong><span>written about Draft Network 1.0</span></div>
+      <div><strong>1,080</strong><span>written before the draft existed</span></div>
+    </div>
+    <p class="s" style="margin-top:14px">Why the two rounds matter: a comment written before the draft cannot oppose a plan nobody had seen, so its stance is recorded as "not applicable". The model alone labelled 473 of these early comments as opposing; a fixed rule now corrects that.</p>
+  </div>
 </section>
 
 <section class="case" id="types">
@@ -437,6 +498,15 @@ a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:70
     <article><h3>Concern does not simply follow cuts</h3><p>How much walking coverage a route loses only weakly predicts how strongly its riders ask to keep it, so coverage maps alone miss where riders push back.</p></article>
     <article><h3>No guessing on places</h3><p>Places the system cannot confirm go to human review instead of onto the map, keeping planner counts trustworthy.</p></article>
   </div>
+  <h3 class="subhead">The numbers behind it, explained</h3>
+  <div class="nums">
+    <article><b class="big">46%</b><h3>ask to keep what they have</h3><p>3,300 of 7,196 comments ask to keep a bus that runs today. It is the single most common request, well ahead of new connections (1,312) and more frequent service (1,121).</p><p class="plain">In plain words: the first worry riders raise is losing their bus, not wanting a better one.</p></article>
+    <article><b class="big">51%</b><h3>oppose the draft, but still ask</h3><p>Of the 6,116 comments on Draft 1.0, 51% oppose it. Yet 97% of those opposing comments still name something specific, and 80% of them ask to keep an existing service.</p><p class="plain">In plain words: "no" usually comes with "here is what I need", which a yes/no count would throw away.</p></article>
+    <article><b class="big">40% → 47%</b><h3>focus shifts once a plan exists</h3><p>The share of comments asking to keep service rose from 40% before the draft to 47% after it (chi-square 15.2, p &lt; 0.001). Requests for more frequent service rose from 7% to 17%.</p><p class="plain">In plain words: once people see a map, they react to what it changes for them.</p></article>
+    <article><b class="big">43%</b><h3>say why the bus matters</h3><p>43% of comments state an access need, such as getting to work, school, a doctor or groceries. Getting to work leads, in 1,627 comments.</p><p class="plain">In plain words: the reason is recorded beside the request, so planners see who depends on a route.</p></article>
+    <article><b class="big">1,342</b><h3>name Downtown as a trip end</h3><p>Downtown is the most frequent origin or destination, named in 1,342 comments, followed by Oakland with 861. Greenfield to Downtown is the most frequent pair.</p><p class="plain">In plain words: riders describe trips, not just routes, so the map shows where people need to get to.</p></article>
+    <article><b class="big">88%</b><h3>of places are confirmed</h3><p>88% of place names are matched to a known neighbourhood, road or landmark. 11% are sent to a person to check and 1% are not recognised. Nothing is guessed onto the map.</p><p class="plain">In plain words: a place appears on a planner's map only when the system is sure where it is.</p></article>
+  </div>
   <p class="small" style="margin-top:28px">Model results from the full run; see the validation section for how they compare with hand coding.</p>
   <p style="margin-top:14px"><a class="btn2" href="results.html#fullrun">See all twelve full-run figures →</a></p>
 </section>
@@ -463,6 +533,12 @@ a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:70
       <p class="small" style="margin-top:10px">Both scored at the same level of detail on the 49 hand-coded comments that have results from both versions. Recall rose most: the new taxonomy misses fewer of the requests a person finds. With this sample the gain is not yet statistically significant (McNemar p = 0.63); the remaining coded comments will be run through the previous version to complete the comparison.</p>
     </div>
   </div>
+  <h3 class="subhead">How to read these scores</h3>
+  <div class="howread">
+    <article><h3>Agreement, per comment</h3><p>"Any place 85%" means that in 83 of the 98 comments, the model named the same places as the person who coded them by hand. In the other 15 it missed a place, added one, or chose a different one.</p></article>
+    <article><h3>Exact match is strict</h3><p>"Request types 63%" counts a comment as correct only when the model finds exactly the same set of request types as the coder, with nothing missing and nothing extra. Partial credit shows up in the F1 score (0.71).</p></article>
+    <article><h3>Kappa corrects for luck</h3><p>Cohen's κ asks how much better than chance two raters agree. Stance reaches κ = 0.65, which is usually read as substantial agreement. The hardest case is a "mixed" comment that both supports and opposes the plan.</p></article>
+  </div>
   <p class="small" style="margin-top:24px">One human coder, so these figures measure agreement with that coder rather than inter-annotator reliability. A second coder is the next validation step.</p>
   <p style="margin-top:14px"><a class="btn2" href="results.html#validation">See all nine validation figures →</a></p>
 </section>
@@ -470,37 +546,50 @@ a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:70
 <section class="case" id="loss">
   <div class="head"><p class="num">06</p><div><p class="label">Service loss</p><h2>Matching what riders say to the service they would lose.</h2></div></div>
   <div class="two">
-    <figure>
-      <div class="figbox">
-        <svg viewBox="0 0 600 360" role="img" aria-label="Schematic: current route and proposed route with walking buffers; the area covered today but not by the proposal is shaded as a loss pocket, with rider requests pinned inside it">
-          <defs>
-            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6dadd"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9b2335" stroke-width="2.5"/></pattern>
-            <mask id="lossmask"><rect width="600" height="360" fill="black"/><path d="M40 260 C150 250 210 120 320 110 S490 150 560 96" fill="none" stroke="white" stroke-width="58" stroke-linecap="round"/><path d="M40 260 C160 270 260 240 340 228 S490 175 560 96" fill="none" stroke="black" stroke-width="58" stroke-linecap="round"/></mask>
-            <g id="pin"><path d="M0 0 C-10 -11 -10 -24 0 -24 C10 -24 10 -11 0 0Z"/><circle cx="0" cy="-16" r="3.6" fill="#fff"/></g>
-          </defs>
-          <path d="M40 260 C160 270 260 240 340 228 S490 175 560 96" fill="none" stroke="#cfe6ea" stroke-width="58" stroke-linecap="round"/>
-          <rect width="600" height="360" fill="url(#hatch)" mask="url(#lossmask)"/>
-          <path d="M40 260 C150 250 210 120 320 110 S490 150 560 96" fill="none" stroke="#7a8892" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
-          <path d="M40 260 C160 270 260 240 340 228 S490 175 560 96" fill="none" stroke="#007680" stroke-width="7" stroke-linecap="round"/>
-          <g fill="#9b2335"><use href="#pin" x="250" y="132"/><use href="#pin" x="318" y="100"/><use href="#pin" x="392" y="122"/><use href="#pin" x="206" y="176"/></g>
-          <g fill="#1f2933"><use href="#pin" x="452" y="196"/><use href="#pin" x="132" y="262"/></g>
-          <circle cx="40" cy="260" r="9" fill="#fff" stroke="#1f2933" stroke-width="3.5"/><circle cx="560" cy="96" r="9" fill="#fff" stroke="#1f2933" stroke-width="3.5"/>
-          <g font-family="Arial" font-size="13" fill="#1f2933">
-            <text x="330" y="60" font-weight="700" fill="#9b2335">Loss pocket</text><text x="330" y="77" fill="#5b6670">covered today, not in the proposal</text>
-            <rect x="20" y="300" width="560" height="46" rx="4" fill="#fff" stroke="#e3e7ea"/>
-            <line x1="36" y1="316" x2="70" y2="316" stroke="#7a8892" stroke-width="4" stroke-dasharray="8 6"/><text x="78" y="320">Current route</text>
-            <line x1="36" y1="334" x2="70" y2="334" stroke="#007680" stroke-width="6"/><text x="78" y="338">Proposed route + walking buffer</text>
-            <circle cx="330" cy="316" r="6" fill="#9b2335"/><text x="342" y="320">Asks to keep service</text>
-            <circle cx="330" cy="334" r="6" fill="#1f2933"/><text x="342" y="338">Other request</text>
-          </g>
-        </svg>
-      </div>
-      <figcaption>Schematic, not a real route. Each route is compared within a short walking distance of the line.</figcaption>
-    </figure>
     <div>
-      <p class="lead">A redesign moves routes. Some streets that have a bus today would not under the proposal. The service-loss view finds those areas for each route and lines them up with what riders said.</p>
-      <p class="detail" style="margin-top:16px">For every route, the current line is compared with the proposed line for the same draft of the plan. The area within walking distance of the old route but not the new one is the <b>loss pocket</b>. Requests to keep service are then checked against it: are riders asking to keep service where coverage is actually removed?</p>
-      <blockquote>Concern does not simply follow cuts. How much coverage a route loses only weakly predicts how strongly its riders ask to keep it, so a coverage map alone would miss where riders push back.</blockquote>
+      <p class="lead">A redesign moves routes. Some streets that have a bus today would not have one under the proposal. This part of the project finds those streets for every route and lines them up with what riders asked for.</p>
+      <p class="detail" style="margin-top:16px">Most people will walk about 400 metres, roughly five minutes, to a bus stop. So for each route the question is simple: which areas are within a five-minute walk of the bus today, and which of them would no longer be after the redesign? Those areas are the <b>loss pockets</b>. Comments asking to keep service are then placed on the same map.</p>
+      <blockquote>The point is not to replace the agency's own analysis, but to show, in one picture, where a coverage change and riders' concerns overlap and where they do not.</blockquote>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:14px">How the map is made</p>
+      <ol class="steps">
+        <li><span><b>Draw today's route.</b> The current line comes from PRT's published route data (GTFS and GIS), for the route or routes the draft replaces.</span></li>
+        <li><span><b>Draw the proposed route.</b> The Draft Network 1.0 line is traced from PRT's route descriptions for that draft, so each comment is compared with the plan the rider actually saw.</span></li>
+        <li><span><b>Add a five-minute walk.</b> Both lines get a 400 m buffer. Area inside today's buffer but outside the proposed one is a loss pocket; the reverse is new coverage.</span></li>
+        <li><span><b>Add the comments.</b> Draft 1.0 comments on the route that ask to keep service are counted by the neighbourhood they name, and shown as circles.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="lmap" id="lmapbox">
+    <div class="ltabs" role="group" aria-label="Choose a route"><span>Route</span></div>
+    <div class="lbody">
+      <div id="lossmap" role="region" aria-label="Interactive service-loss map"><div class="lossmap-fallback">Loading the map…</div></div>
+      <aside class="lside" aria-live="polite">
+        <div><h3 id="lr-title">D62</h3><p class="sub" id="lr-sub"></p></div>
+        <div class="lstats" id="lr-stats"></div>
+        <p class="lnote" id="lr-note"></p>
+        <div class="llegend">
+          <div><i style="border-top:3px dashed #3b4650;height:0"></i>Today's route</div>
+          <div><i style="background:#007680;height:4px"></i>Proposed Draft 1.0 route</div>
+          <div><i style="background:rgba(192,57,43,.38);border:1px solid #c0392b"></i>Loss pocket: within a 5-minute walk today, not after</div>
+          <div><i style="background:rgba(39,174,96,.22);border:1px solid #27ae60"></i>New coverage</div>
+          <div><i style="width:12px;height:12px;border-radius:50%;background:rgba(155,35,53,.75);margin-right:22px"></i>Comments asking to keep service, by neighbourhood named</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">Real route geometry. Current lines: PRT GTFS/GIS. Proposed lines: traced from PRT's Draft Network 1.0 route descriptions for research. Circles sit at the centre of the neighbourhood a comment names, not at a rider's location. Map tiles © OpenStreetMap contributors © CARTO.</p>
+
+  <h3 class="subhead">Across all routes</h3>
+  <div class="two" style="margin-top:20px">
+    <figure style="margin:0"><a href="results.html#fullrun"><img src="img/results/r11_service_loss.png" alt="Scatter plot: share of each route's walking area lost against the number of comments asking to keep service, for 49 routes" style="display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff" loading="lazy"></a></figure>
+    <div>
+      <p class="detail">Each dot is one route with a verified Draft 1.0 line (49 routes). Left to right: how much of today's five-minute walking area the route loses. Bottom to top: how many Draft 1.0 comments ask to keep service on it.</p>
+      <p class="detail">The two move together only weakly. Measured as the <b>share</b> of a route's comments that ask to keep service, the link is weak but real (Spearman ρ = 0.29, p = 0.04). Measured as the raw <b>number</b> of such comments, as plotted here, it is weaker still and not statistically significant (ρ = 0.16, p = 0.27).</p>
+      <p class="detail">Routes that lose a lot do tend to draw more requests to keep service, but many do not, and some routes that lose nothing draw many such requests.</p>
+      <blockquote>Concern does not simply follow cuts. A coverage map alone would miss routes like D46, which loses no walking area yet draws 73 requests to keep service, and over-flag routes like D73, which loses a third of its area but draws only 5.</blockquote>
     </div>
   </div>
   <div class="finds">
@@ -562,6 +651,24 @@ a.mod .open{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:70
     <div class="proghead"><div><p class="label" style="margin:0 0 4px">Where the study is now</p><h3>Riding the line, stop by stop</h3></div><a class="btn" href="https://github.com/syeda-tamzida/reddit-transit-feedback-nlp">Follow it on GitHub ↗</a></div>
     <div class="line" id="line"></div>
   </div>
+</section>
+
+<section class="case" id="glossary">
+  <div class="head"><p class="num">—</p><div><p class="label">Key terms</p><h2>The words used on this page, in plain language.</h2></div></div>
+  <dl class="gloss">
+    <div><dt>Request</dt><dd>One specific thing a rider asks for, such as "keep route 58" or "add a stop at Elm Street". One comment can contain several.</dd></div>
+    <div><dt>Request type and subtype</dt><dd>The two-level label each request gets: one of 10 broad types (for example, service availability) and one of 60 specific subtypes (for example, preserve existing service).</dd></div>
+    <div><dt>Stance</dt><dd>Whether the rider supports, opposes or has mixed views on the draft plan. Recorded separately from what they ask for.</dd></div>
+    <div><dt>Access need</dt><dd>Why the bus matters to the rider: getting to work, school, healthcare, groceries, or travelling with a disability or without a car.</dd></div>
+    <div><dt>Origin and destination</dt><dd>Where the rider's trip starts and ends, when the comment says so. Matched to a real neighbourhood, road or landmark.</dd></div>
+    <div><dt>Draft Network 1.0</dt><dd>PRT's first proposed map for the redesigned network. Comments are linked to the draft the rider was responding to.</dd></div>
+    <div><dt>400 m buffer</dt><dd>The area within about 400 metres of a route, roughly a five-minute walk, used as a simple measure of who the route serves.</dd></div>
+    <div><dt>Loss pocket</dt><dd>An area within a five-minute walk of a route today that would not be within a five-minute walk of its replacement.</dd></div>
+    <div><dt>Hand coding</dt><dd>A person reading a comment and filling in the same fields as the model, to check the model's answers.</dd></div>
+    <div><dt>Agreement and exact match</dt><dd>The share of comments where the model and the person gave the same answer. Exact match requires every request to agree.</dd></div>
+    <div><dt>F1 score</dt><dd>A score from 0 to 1 that balances finding everything (recall) with not adding extras (precision).</dd></div>
+    <div><dt>Cohen's kappa (κ)</dt><dd>Agreement between two raters after removing the agreement expected by chance. Above 0.6 is usually read as substantial.</dd></div>
+  </dl>
 </section>
 
 <section class="case">
@@ -638,6 +745,59 @@ document.getElementById('modgrid').innerHTML=MOD.map((m,i)=>`<a class="mod${m[3]
 const vis=new Map();const upd=()=>{const pastHero=hero.getBoundingClientRect().bottom<0;const any=[...vis.values()].some(Boolean);f.classList.toggle('on',pastHero&&!any);};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));upd();},{threshold:.15});hide.forEach(h=>io.observe(h));}
 addEventListener('scroll',upd,{passive:true});upd();}
+</script>
+<script>
+{
+const box=document.getElementById('lmapbox');
+const NOTES={
+ D62:'High loss and many asks. 55% of the walking area around today\'s route 58 falls outside the proposed D62. 200 of the 308 Draft 1.0 comments on D62 ask to keep service, and 124 of them name Greenfield, which sits in a loss pocket.',
+ D44:'Moderate loss, strong reaction. D44 loses 30% of the walking area of today\'s routes 53 and 53L, yet 134 of 197 comments ask to keep service, more than the loss alone would suggest.',
+ N66:'Large loss, focused concern. 59% of today\'s route P7 walking area lies outside N66. 60 of 72 comments ask to keep service, most of them about getting Downtown.',
+ N1:'The biggest relative loss of these examples. 85% of today\'s route 1 walking area is outside the proposed N1, and 37 of 98 comments ask to keep service.',
+ D73:'Loss with few asks. D73 loses 36% of today\'s route 71D walking area, but only 5 of 65 comments ask to keep service. A coverage map alone would flag it; riders point elsewhere.',
+ D46:'No loss, many asks. D46 follows today\'s Y1 and Y46 closely, so no walking area is lost, yet 73 of 128 comments ask to keep service. Their concern is about something other than coverage.'};
+let DATA=null,map=null,layer=null,started=false;
+const fmt=(n,d=1)=>Number(n).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+function load(src,css){return new Promise((res,rej)=>{const e=document.createElement(css?'link':'script');if(css){e.rel='stylesheet';e.href=src;}else{e.src=src;}e.onload=res;e.onerror=rej;document.head.appendChild(e);});}
+function show(code){
+  const r=DATA.routes[code],m=r.metrics;
+  box.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===code));
+  document.getElementById('lr-title').textContent='Route '+code;
+  document.getElementById('lr-sub').textContent='Draft 1.0 · replaces today\'s route '+(r.baseline||[]).join(' and ');
+  document.getElementById('lr-stats').innerHTML=
+   `<div><b>${fmt(m.current_service_area_km2)} km²</b><span>within a 5-min walk today</span></div>`+
+   `<div class="red"><b>${fmt(m.current_area_potentially_lost_pct,0)}%</b><span>of it lost (${fmt(m.potential_service_loss_km2)} km²)</span></div>`+
+   `<div><b>${r.comments}</b><span>Draft 1.0 comments on the route</span></div>`+
+   `<div><b>${r.keep}</b><span>ask to keep service</span></div>`;
+  document.getElementById('lr-note').textContent=NOTES[code]||'';
+  if(layer)layer.remove();
+  layer=L.featureGroup().addTo(map);
+  if(r.new)L.geoJSON(r.new,{style:{color:'#27ae60',weight:1,fillColor:'#27ae60',fillOpacity:.2}}).addTo(layer);
+  L.geoJSON(r.cur_buf,{style:{color:'#7a8892',weight:1,dashArray:'3 4',fillColor:'#7a8892',fillOpacity:.06}}).addTo(layer);
+  if(r.loss)L.geoJSON(r.loss,{style:{color:'#c0392b',weight:1.2,fillColor:'#c0392b',fillOpacity:.36}}).addTo(layer);
+  L.geoJSON(r.current,{style:{color:'#3b4650',weight:3,dashArray:'7 6'}}).addTo(layer);
+  L.geoJSON(r.proposed,{style:{color:'#007680',weight:4.5}}).addTo(layer);
+  (r.pockets||[]).forEach(p=>L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="lpk">Loss ${p.id} · ${fmt(p.km2)} km²</span>`,iconSize:null}),keyboard:false}).bindTooltip(`Loss pocket ${p.id}: ${fmt(p.km2)} km², ${p.stops} current stops inside`).addTo(layer));
+  const mx=Math.max(1,...(r.places||[]).map(x=>x.n));
+  (r.places||[]).forEach(x=>L.circleMarker([x.lat,x.lon],{radius:5+16*Math.sqrt(x.n/mx),color:'#fff',weight:1.5,fillColor:'#9b2335',fillOpacity:.75})
+     .bindTooltip(`<b>${x.name}</b><br>${x.n} comment${x.n>1?'s':''} asking to keep service`).addTo(layer));
+  map.fitBounds(L.geoJSON(r.cur_buf).getBounds(),{padding:[20,20]});
+}
+async function start(){
+  if(started)return;started=true;
+  try{
+    await Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',true),load('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')]);
+    DATA=await fetch('data/service_loss.json').then(r=>r.json());
+    const el=document.getElementById('lossmap');el.innerHTML='';
+    map=L.map(el,{scrollWheelZoom:false,zoomSnap:.25});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+    const tabs=box.querySelector('.ltabs');
+    DATA.order.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.r=c;b.textContent=c;b.setAttribute('aria-pressed','false');b.onclick=()=>show(c);tabs.appendChild(b);});
+    show(DATA.order[0]);
+  }catch(e){document.getElementById('lossmap').innerHTML='<div class="lossmap-fallback">The interactive map could not load. <a href="img/results/r13_loss_map.png">Open the static map</a>.</div>';}
+}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start();}},{rootMargin:'600px'});io.observe(box);}else start();
+}
 </script>
 </body>
 </html>
