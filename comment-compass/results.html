@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment Compass Results | Syeda Tamzida Akter</title>
+<meta name="description" content="Full-run results and validation figures for Comment Compass, PhD research by Syeda Tamzida Akter (WPI) on turning public transit comments into structured requests.">
+<meta property="og:title" content="Comment Compass Results | Syeda Tamzida Akter">
+<meta property="og:image" content="https://syeda-tamzida.github.io/comment-compass/img/cover.jpg">
+<link rel="icon" href="../images/main_dp.jpg">
+<style>
+/* Same visual system as the Comment Compass page: white ground, ink, crimson accent; Georgia headlines, Arial text.
+   LAYOUT: sticky top bar, short intro with key numbers, two chapters of figure cards (full run, validation), notes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1f2933,#e8eaed);--soft:light-dark(#5b6670,#a8b0b8);
+--line:light-dark(#e3e7ea,#2a2f34);--grey:light-dark(#f5f7f8,#1a1d20);--acc:light-dark(#9b2335,#e2717f);
+--accbg:light-dark(#fbf1f2,#2a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-.025em;max-width:900px}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px}
+.label{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,min(6vw,80px))}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:58px}
+header.top b{font-family:Georgia,serif;font-weight:600;font-size:18px}
+header.top nav{display:flex;gap:22px;font-size:13px;flex-wrap:wrap}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{color:var(--acc)}
+.intro{padding:clamp(40px,6vw,80px) 0 28px}
+.intro .sub{font-family:Georgia,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.4;margin:20px 0 0;max-width:46em}
+.btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.btn{background:var(--acc);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:12px 18px;border-radius:2px}
+.btn2{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 10px}
+.proof div{padding:20px 20px 20px 0}
+.proof div+div{padding-left:20px;border-left:1px solid var(--line)}
+.proof strong{display:block;font-family:Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.proof span{font-size:13.5px;color:var(--soft)}
+.case{padding:clamp(44px,6vw,88px) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;margin-bottom:22px}
+.num{font-family:Georgia,serif;font-size:15px;color:var(--soft);padding-top:2px}
+.lead{font-family:Georgia,serif;font-size:clamp(18px,1.9vw,21px);line-height:1.55;max-width:52em;margin:0 0 34px}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(22px,4vw,44px)}
+.fig{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
+.fig.key{border-top-color:var(--acc)}
+.fig .tag{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.fig p{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+.fig p b{color:var(--ink);font-weight:700}
+.fig button{all:unset;cursor:zoom-in;display:block;background:#fff;border:1px solid var(--line);padding:8px}
+.fig button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fig img{display:block;width:100%;height:auto}
+.fig.wide{grid-column:1/-1}
+.fig.wide button{max-width:900px}
+.note{font-size:12.5px;color:var(--soft);margin-top:26px;max-width:62em}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.notes article{border-top:1px solid var(--line);padding-top:14px}
+.notes p{font-size:14.5px;color:var(--soft);margin:0}
+.band{background:var(--grey);padding:clamp(36px,5vw,64px) 0}
+.band .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(24px,3vw,36px)}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;padding:0;max-width:min(96vw,1500px);max-height:94vh;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,18,.72)}
+dialog img{display:block;max-width:min(96vw,1500px);max-height:88vh;width:auto;height:auto;margin:0 auto}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;font-size:13px;color:#1f2933;background:#f5f7f8}
+dialog .bar button{font:700 13px Arial,sans-serif;border:1px solid #c9d1d6;background:#fff;padding:6px 12px;cursor:pointer;color:#1f2933}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(3){padding-left:0;border-left:0}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header.top nav{display:none}.head{grid-template-columns:minmax(0,1fr);gap:4px}.proof{grid-template-columns:minmax(0,1fr)}.proof div,.proof div+div{padding:14px 0;border-left:0;border-top:1px solid var(--line)}.proof div:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a href="../" style="text-decoration:none"><b>Syeda Tamzida Akter</b></a>
+  <nav aria-label="Sections"><a href="#fullrun">Full run</a><a href="#validation">Validation</a><a href="#notes">Notes</a><a href="dashboard/">Live dashboard</a><a href="./">Comment Compass ↗</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<section class="intro">
+  <p class="label">Comment Compass · Results and figures</p>
+  <h1>What the full run found,<br>and how it was checked.</h1>
+  <p class="sub">Every chart from the run of the ten-type taxonomy over the Pittsburgh Bus Line Redesign comments, followed by every check against hand coding. Each figure opens full size.</p>
+  <div class="btns"><a class="btn" href="dashboard/">Open the live dashboard</a><a class="btn2" href="./">Back to the project page</a></div>
+</section>
+
+<section class="proof" aria-label="The run at a glance">
+  <div><strong>7,196</strong><span>comments processed (99.9% of 7,202)</span></div>
+  <div><strong>10,228</strong><span>separate requests, all 60 subtypes used</span></div>
+  <div><strong>98</strong><span>comments hand-coded to check the model</span></div>
+  <div><strong>88%</strong><span>of place names matched to a known area or road</span></div>
+</section>
+
+<section class="case" id="fullrun">
+  <div class="head"><p class="num">01</p><div><p class="label">Full run</p><h2>What riders asked for, where, and how they felt about the plan.</h2></div></div>
+  <p class="lead">Results from all 7,196 comments. Requests, stance and access needs are counted separately, so a single comment can add to several charts. These are model results; section 02 shows how closely they agree with a person.</p>
+  <div class="grid" id="g-run"></div>
+</section>
+
+<section class="case" id="validation">
+  <div class="head"><p class="num">02</p><div><p class="label">Validation</p><h2>Checking the model against a human coder.</h2></div></div>
+  <p class="lead">A random sample of 100 comments was coded by hand and 98 were completed. Every field the model filled in was compared with the human answer. Stance is scored on the 81 comments written about the draft plan.</p>
+  <div class="grid" id="g-val"></div>
+  <p class="note">One human coder, so these figures measure agreement with that coder rather than reliability between independent coders. A second coder is the next validation step. Intervals are 95% Wilson intervals; κ is Cohen's kappa.</p>
+</section>
+
+<section class="case" id="notes">
+  <div class="head"><p class="num">03</p><div><p class="label">Reading these figures</p><h2>What the numbers can and cannot say.</h2></div></div>
+  <div class="notes">
+    <article><h3>Model output, checked</h3><p>Full-run charts come from the language model. The validation section shows where it agrees with a person and where it does not, most often by finding a request in a purely general comment.</p></article>
+    <article><h3>Comments are not a vote</h3><p>People who write in are a self-selected group. Counts show what was asked and where, not how many riders hold a view.</p></article>
+    <article><h3>Screening, not impact</h3><p>The service-loss comparison uses a 400 m walking buffer around each line. It shows where coverage changes, not travel times, frequency or whether a request was met.</p></article>
+  </div>
+</section>
+
+</main>
+
+<section class="band">
+  <div class="wrap row">
+    <div><p class="label">Try it</p><h2>Explore the results in the live dashboard.</h2></div>
+    <a class="btn" href="dashboard/">Open the live dashboard</a>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Syeda Tamzida Akter · Independent research, not affiliated with Pittsburgh Regional Transit.</span><a href="./">Comment Compass</a></div></footer>
+
+<dialog id="zoom" aria-label="Figure, full size">
+  <div class="bar"><span id="zoomcap"></span><button type="button" id="zoomclose">Close</button></div>
+  <img id="zoomimg" alt="">
+</dialog>
+
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* [file, tag, title, text (may contain <b>), alt, key?, wide?] */
+const RUN=[
+["r01_requests.png","Request types","Keeping today's service comes first","<b>68%</b> of comments ask where service should exist, continue, return or extend. The single most common subtype is <b>preserve existing service</b> (3,300 comments, 46%), followed by new connections (1,312) and more frequent service (1,121).","Bar charts of comments by parent request type and by the twenty most frequent subtypes",1,1],
+["r02_old_to_new_labels.png","Old labels vs new","One old label hid opposite requests","The earlier label <b>add service</b> splits into keeping service that exists (59%) and adding a connection that does not (27%). <b>79%</b> of comments once labelled <b>restore service</b> were about service that still existed and was proposed for removal.","Heat map showing, for each earlier flat label, the share of comments falling into each new parent type",1],
+["r03_stance_by_route.png","Stance by route","Opposition varies sharply by route","Among Draft 1.0 comments, <b>51%</b> oppose the plan, but routes range from <b>86%</b> opposed (D56) to <b>12%</b> (O35, where half support it).","Stacked bars of oppose, mixed, neutral and support shares for the 25 most-commented routes"],
+["r04_opposing_asks.png","What opposition asks for","Opposition comes with a request","<b>97%</b> of opposing comments still name something actionable, and <b>80%</b> ask to keep a specific existing service.","Heat map of the requests contained in opposing comments for the routes with the most opposition"],
+["r05_stance_by_place.png","Stance by place","Where resistance concentrates","Comments about Greenfield, Friendship, Polish Hill and Bloomfield are <b>72–87%</b> opposed; Downtown is named in 1,338 comments, 63% opposed; Millvale stands out with <b>63% support</b>.","Stacked stance bars for the 25 places most often named in requests"],
+["r06_before_after.png","Before vs after the draft","Riders' focus changed once a plan existed","Asking to keep existing service rose from <b>40%</b> to <b>47%</b> after the draft was published (χ² = 15.2, p &lt; 0.001); asking for more frequent service rose from <b>7%</b> to <b>17%</b>.","Paired bars comparing request shares in pre-proposal and Draft 1.0 comments",0,1],
+["r07_access_needs.png","Access needs","Why the service matters","An access need appears in <b>43%</b> of comments, led by <b>employment</b> (1,627). Because needs are recorded beside requests, 96% of these comments still carry an actionable request.","Heat map of access needs by the requested change they accompany"],
+["r08_od_map.png","Trip geography","Where riders travel","Origins and destinations concentrate on <b>Downtown</b> (1,342 comments) and <b>Oakland</b> (861), followed by Greenfield, South Side and Lawrenceville.","Map of Pittsburgh neighbourhoods shaded by comments naming them as an origin or destination"],
+["r09_od_pairs.png","Requested connections","The trips riders want to keep or make","The most frequent neighbourhood pairs are <b>Greenfield → Downtown</b> (90) and <b>Greenfield → Oakland</b> (77).","Lines between neighbourhoods, width proportional to the number of comments naming the pair"],
+["r10_time.png","Time of day","When riders need service","<b>1,169</b> comments mention a time. Weekend requests sit with weekend service, evening and night with longer hours, and mornings with crowding.","Heat map of time-of-day and day-of-week mentions by requested change"],
+["r11_service_loss.png","Service loss","Concern does not simply follow cuts","For the 49 routes with a verified draft line, the share of comments asking to keep service rises only weakly with the coverage removed (Spearman <b>ρ = 0.29</b>, p = 0.04). Several routes losing most of their coverage drew few comments.","Scatter plot of the share of each route's walking catchment removed against comments asking to keep service"],
+["r12_uncertainty.png","Model confidence","Where the model is least sure","Confidence is lowest for <b>relocate stop</b> and <b>new connection</b>, the subtypes at the boundaries the taxonomy's rules are written for. These are the requests to send to a person first.","Bars of the share of each subtype's requests not rated high confidence"]];
+const VAL=[
+["v01_scorecard.png","Overview","Agreement field by field","Destinations <b>88%</b>, any place named <b>85%</b>, stance <b>78%</b> (κ = 0.65), access needs <b>74%</b>, request types <b>63%</b> and subtypes <b>48%</b> exact match per comment.","Bar chart of agreement with hand coding for each output, with 95% intervals",1,1],
+["v08_old_vs_new.png","Previous vs new","The new taxonomy agrees with a person more often","On the 49 comments with results from both versions, scored at the same level of detail: exact match <b>53% → 59%</b>, F1 <b>0.67 → 0.77</b>, recall <b>0.71 → 0.85</b>. Not yet significant (McNemar p = 0.63).","Paired bars of exact match, precision, recall and F1 for the previous labels and the new taxonomy",1],
+["v02_stance.png","Stance","Opposition is reliable; mixed is hard","<b>41 of 48</b> opposing comments were recognised. Mixed stance is the hardest: five of nine mixed comments were read as neutral.","Confusion matrices of hand-coded stance against model stance"],
+["v03_categories.png","Request types","The main types are strong","Service availability (F1 0.82) and service level (0.85) agree well; the largest gap is <b>no clear request</b>, where the model finds a request in 17 of 23 general comments.","Precision and recall bars for each parent request type"],
+["v04_subtypes.png","Subtypes","Common subtypes hold up","<b>Add stop</b> (F1 0.91), <b>increase frequency</b> (0.86) and <b>preserve existing service</b> (0.77) agree well; rare subtypes such as ADA access and transfer timing are missed.","Precision and recall bars for each subtype used by the coder or the model"],
+["v05_access.png","Access needs","Needs are read reliably","Education (F1 0.90), senior (0.93) and employment access (0.86) are strong; the model over-assigns car-free household and underserved area.","Precision and recall bars for each access need"],
+["v06_requests.png","Requests per comment","Usually the same number of requests","The model finds the same number of requests as the coder in <b>76%</b> of comments; when it differs it more often adds one.","Grid comparing the number of requests coded by hand with the number found by the model"],
+["v07_geography.png","Places","Places are matched, not guessed","Destinations and named places match in most comments; origins are weaker because riders often imply where they start.","Stacked bars of match, both blank, different place, missed and added for each geographic field"],
+["v09_by_comment.png","Comment by comment","Every comment, every check","Each row is one hand-coded comment and each column one check: blue agrees, red differs, grey is not scored.","Grid of 98 comments by nine checks coloured by agreement",0,1]];
+const card=(x,dir)=>`<article class="fig${x[5]?' key':''}${x[6]?' wide':''}"><span class="tag">${esc(x[1])}</span><h3>${esc(x[2])}</h3><p>${x[3]}</p><button type="button" data-src="img/results/${x[0]}" data-cap="${esc(x[2])}" aria-label="Open full size: ${esc(x[2])}"><img src="img/results/${x[0]}" alt="${esc(x[4])}" loading="lazy"></button></article>`;
+document.getElementById('g-run').innerHTML=RUN.map(card).join('');
+document.getElementById('g-val').innerHTML=VAL.map(card).join('');
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zoomimg'),zc=document.getElementById('zoomcap');
+document.addEventListener('click',e=>{const b=e.target.closest('.fig button');if(!b)return;zi.src=b.dataset.src;zi.alt=b.querySelector('img').alt;zc.textContent=b.dataset.cap;if(dlg.showModal)dlg.showModal();else window.open(b.dataset.src);});
+document.getElementById('zoomclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+}
+</script>
+</body>
+</html>
